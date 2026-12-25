@@ -10,6 +10,7 @@ export default function CircuitField({ className = "", density = 1 }: { classNam
   useEffect(() => {
     const cv = ref.current!; const ctx = cv.getContext("2d")!;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let base: HTMLCanvasElement | null = null;
     let W = 0, H = 0, dpr = 1, traces: Trace[] = [], pulses: Pulse[] = [], raf = 0, visible = true;
     const mouse = { x: -999, y: -999 };
     const G = 26;
@@ -17,7 +18,7 @@ export default function CircuitField({ className = "", density = 1 }: { classNam
 
     function build() {
       const r = cv.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2); W = r.width; H = r.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5); W = r.width; H = r.height;
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       traces = [];
       const n = Math.round((W * H) / 16000 * density);
@@ -35,6 +36,7 @@ export default function CircuitField({ className = "", density = 1 }: { classNam
         for (let k = 1; k < pts.length; k++) { const s = Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]); segs.push(s); len += s; }
         traces.push({ pts, len, segs });
       }
+      pintarBase();
     }
     function at(t: Trace, d: number): [number, number] {
       for (let k = 0; k < t.segs.length; k++) {
@@ -43,21 +45,26 @@ export default function CircuitField({ className = "", density = 1 }: { classNam
       }
       return t.pts[t.pts.length - 1];
     }
-    function hex(x: number, y: number, r: number) {
-      ctx.beginPath();
-      for (let i = 0; i < 6; i++) { const a = Math.PI / 6 + (i * Math.PI) / 3; i ? ctx.lineTo(x + r * Math.cos(a), y + r * Math.sin(a)) : ctx.moveTo(x + r * Math.cos(a), y + r * Math.sin(a)); }
-      ctx.closePath(); ctx.stroke();
+    function pintarBase() {
+      base = document.createElement("canvas"); base.width = W * dpr; base.height = H * dpr;
+      const b = base.getContext("2d")!; b.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dibujar(b);
     }
     function drawBase() {
-      ctx.clearRect(0, 0, W, H);
-      ctx.lineWidth = 1.2; ctx.strokeStyle = "rgba(50,145,198,0.13)";
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+      if (base) ctx.drawImage(base, 0, 0);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function dibujar(c: CanvasRenderingContext2D) {
+      const hexc = (x: number, y: number, r: number) => { c.beginPath(); for (let i = 0; i < 6; i++) { const a = Math.PI / 6 + (i * Math.PI) / 3; if (i) c.lineTo(x + r * Math.cos(a), y + r * Math.sin(a)); else c.moveTo(x + r * Math.cos(a), y + r * Math.sin(a)); } c.closePath(); c.stroke(); };
+      c.lineWidth = 1.2; c.strokeStyle = "rgba(138,160,240,0.16)";
       for (const t of traces) {
-        ctx.beginPath(); t.pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke();
-        const e = t.pts[t.pts.length - 1]; hex(e[0], e[1], 4);
+        c.beginPath(); t.pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke();
+        const e = t.pts[t.pts.length - 1]; hexc(e[0], e[1], 4);
       }
     }
     function frame() {
-      if (!visible) { raf = requestAnimationFrame(frame); return; }
+      if (!visible) { raf = 0; return; }
       drawBase();
       if (pulses.length < traces.length * 0.35 && Math.random() < 0.35) {
         let t = traces[Math.floor(Math.random() * traces.length)];
@@ -71,7 +78,7 @@ export default function CircuitField({ className = "", density = 1 }: { classNam
         p.d += p.v;
         const [x, y] = at(p.t, p.d), [x2, y2] = at(p.t, Math.max(0, p.d - 34));
         const g = ctx.createLinearGradient(x2, y2, x, y);
-        const c = p.hue > 0.8 ? "207,234,247" : "50,145,198";
+        const c = p.hue > 0.75 ? "232,193,120" : p.hue > 0.5 ? "232,72,72" : "138,160,240";
         g.addColorStop(0, `rgba(${c},0)`); g.addColorStop(1, `rgba(${c},0.95)`);
         ctx.strokeStyle = g; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x, y); ctx.stroke();
         ctx.fillStyle = `rgba(${c},1)`; ctx.beginPath(); ctx.arc(x, y, 2.2, 0, 7); ctx.fill();
@@ -88,7 +95,7 @@ export default function CircuitField({ className = "", density = 1 }: { classNam
     if (reduce) { drawBase(); }
     else raf = requestAnimationFrame(frame);
     const ro = new ResizeObserver(() => { build(); if (reduce) drawBase(); }); ro.observe(cv);
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }); io.observe(cv);
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf && !reduce) raf = requestAnimationFrame(frame); }); io.observe(cv);
     const mm = (e: PointerEvent) => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; };
     const ml = () => { mouse.x = -999; };
     window.addEventListener("pointermove", mm); cv.parentElement?.addEventListener("pointerleave", ml);

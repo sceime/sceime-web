@@ -43,6 +43,8 @@ export default function Fx() {
       document.querySelectorAll<HTMLElement>(".reveal").forEach((el) => { el.style.opacity = "1"; el.style.transform = "none"; });
     }
     const t = setTimeout(() => ScrollTrigger.refresh(), 600);
+    const alCargar = () => ScrollTrigger.refresh();
+    addEventListener("load", alCargar, { once: true });
     return () => { clearTimeout(t); limpiar.forEach((f) => f()); };
   }, []);
   return null;

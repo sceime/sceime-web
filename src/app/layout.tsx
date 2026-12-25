@@ -1,4 +1,11 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/fraunces/opsz.css";
+import "@fontsource-variable/fraunces/opsz-italic.css";
+import "@fontsource/poppins/400.css";
+import "@fontsource/poppins/500.css";
+import "@fontsource/poppins/600.css";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/500.css";
 import "./globals.css";
 import { SITE } from "@/lib/site";
 import Header from "@/components/Header";
@@ -6,6 +13,7 @@ import Footer from "@/components/Footer";
 import Intro from "@/components/Intro";
 import SmoothScroll from "@/components/SmoothScroll";
 import Fx from "@/components/Fx";
+import Progreso from "@/components/Progreso";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -31,17 +39,16 @@ const orgJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es">
+    <html lang="es" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Josefin+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("sceime-tema");if(t)document.documentElement.dataset.tema=t}catch(e){}` }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
       </head>
       <body>
         <Intro />
         <SmoothScroll />
         <Fx />
+        <Progreso />
         <Header />
         <main>{children}</main>
         <Footer />

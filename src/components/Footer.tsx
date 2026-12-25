@@ -3,10 +3,11 @@ import { SITE, NAV } from "@/lib/site";
 
 export default function Footer() {
   return (
-    <footer className="mt-24 border-t border-borde">
+    <footer className="relative mt-24 overflow-hidden border-t border-borde">
+      <span className="absolute inset-x-0 top-0 h-px" style={{ background: "linear-gradient(90deg,#3291C4,#8AA0F0,#E84848,#E8C178)" }} />
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-3">
         <div>
-          <p className="font-display text-xl font-bold">{SITE.sigla}</p>
+          <p className="font-display text-3xl">{SITE.sigla}<em className="text-coral">.</em></p>
           <p className="mt-2 text-sm text-gris">{SITE.nombre}<br />{SITE.universidad}<br />{SITE.sede}</p>
         </div>
         <nav className="grid grid-cols-2 gap-2 text-sm">
@@ -17,10 +18,10 @@ export default function Footer() {
         <div className="text-sm">
           <p className="text-gris">Contacto</p>
           <p className="mt-1">{SITE.correo}</p>
-          {SITE.redes.map((r) => <a key={r.url} href={r.url} className="mt-1 block text-celeste hover:underline" target="_blank" rel="noopener noreferrer">{r.nombre} {r.usuario}</a>)}
+          {SITE.redes.map((r) => <a key={r.url} href={r.url} className="mt-1 block text-coral hover:underline" target="_blank" rel="noopener noreferrer">{r.nombre} {r.usuario}</a>)}
         </div>
       </div>
-      <p className="pb-8 text-center text-xs text-gris">© {new Date().getFullYear()} {SITE.sigla} · UMSA</p>
+      <p className="pb-8 text-center font-mono text-[10px] uppercase tracking-[0.25em] text-gris">© {new Date().getFullYear()} {SITE.sigla} · UMSA</p>
     </footer>
   );
 }

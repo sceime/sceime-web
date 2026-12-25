@@ -4,6 +4,8 @@ import gsap from "gsap";
 import { PILARES } from "@/lib/site";
 import { gearPath } from "@/lib/gear";
 
+const COLOR = ["#E84848", "#E8C178", "#8AA0F0", "#5FD3B0", "#3291C4"];
+
 /** Engranaje selector: cada diente grande es un pilar. Gira solo y también se elige con clic. */
 export default function PilaresGear() {
   const [i, setI] = useState(0);
@@ -24,27 +26,29 @@ export default function PilaresGear() {
     <div className="grid items-center gap-10 md:grid-cols-2" onPointerEnter={() => (pausa.current = true)} onPointerLeave={() => (pausa.current = false)}>
       <svg viewBox="-230 -230 460 460" className="mx-auto w-full max-w-md" aria-hidden="true">
         <g ref={gear}>
-          <path d={gearPath(30, 170, 18)} fill="#111A2E" stroke="#1E2A44" strokeWidth="2" />
-          <circle r="70" fill="#0A0F1E" stroke="#105F7D" strokeWidth="3" />
+          <path d={gearPath(30, 170, 18)} style={{ fill: "var(--color-panel)", stroke: "var(--color-borde)" }} strokeWidth="2" />
+          <circle r="70" style={{ fill: "var(--color-noche)", stroke: COLOR[i] }} strokeWidth="3" />
+          <circle r="12" fill={COLOR[i]} />
           {PILARES.map((p, k) => {
             const a = (k * 360) / n - 90;
             return (
               <g key={p.titulo} transform={`rotate(${a + 90})`}>
-                <path d="M-34 -168 L-26 -214 L26 -214 L34 -168 Z" fill={k === i ? "#3291C4" : "#105F7D"} style={{ transition: "fill .4s" }} />
-                <text y="-120" textAnchor="middle" fill={k === i ? "#E8EEF6" : "#9AA6B8"} fontFamily="Josefin Sans, sans-serif" fontWeight="700" fontSize="20" style={{ transition: "fill .4s" }}>{String(k + 1).padStart(2, "0")}</text>
+                <path d="M-34 -168 L-26 -214 L26 -214 L34 -168 Z" fill={COLOR[k]} opacity={k === i ? 1 : 0.35} style={{ transition: "opacity .4s" }} />
+                <text y="-120" textAnchor="middle" style={{ fill: k === i ? COLOR[k] : "var(--color-gris)", transition: "fill .4s" }} fontFamily="Fraunces Variable, serif" fontStyle="italic" fontSize="26">{String(k + 1).padStart(2, "0")}</text>
               </g>
             );
           })}
         </g>
-        <path d="M-12 -228 L12 -228 L0 -210 Z" fill="#CFEAF7" />
+        <path d="M-12 -228 L12 -228 L0 -210 Z" fill={COLOR[i]} />
       </svg>
       <div>
-        <p className="font-display text-sm font-semibold tracking-[0.3em] text-celeste">CINCO PILARES</p>
-        <div className="mt-4 space-y-2" role="tablist" aria-label="Pilares de la SCEIME">
+        <p className="kicker text-menta">Cinco pilares</p>
+        <h2 className="titulo-scroll mt-3 text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[1.02]">Lo que nos <em className="acento text-menta">sostiene</em>.</h2>
+        <div className="mt-8 space-y-1" role="tablist" aria-label="Pilares de la SCEIME">
           {PILARES.map((p, k) => (
             <button key={p.titulo} role="tab" aria-selected={k === i} onClick={() => setI(k)}
-              className={`block w-full rounded-xl border px-5 py-4 text-left transition-all ${k === i ? "border-celeste bg-panel" : "border-transparent hover:bg-panel/60"}`}>
-              <span className={`font-display text-2xl font-bold ${k === i ? "text-tinta" : "text-gris"}`}>{p.titulo}</span>
+              style={{ borderColor: k === i ? COLOR[k] : "transparent" }} className={`block w-full rounded-xl border-l-2 px-5 py-4 text-left transition-all ${k === i ? "bg-panel" : "hover:bg-panel/60"}`}>
+              <span className={`font-display text-2xl ${k === i ? "text-tinta" : "text-gris"}`}><span className="mr-3 font-mono text-xs" style={{ color: COLOR[k] }}>{String(k + 1).padStart(2, "0")}</span>{p.titulo}</span>
               <span className={`grid transition-all duration-500 ${k === i ? "mt-1 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}><span className="overflow-hidden text-sm text-gris">{p.texto}</span></span>
             </button>
           ))}

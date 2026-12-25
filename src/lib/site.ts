@@ -28,11 +28,11 @@ export const NAV = [
 ];
 
 export const CARRERAS = [
-  { sigla: "MEC", nombre: "Ingeniería Mecánica" },
-  { sigla: "ELM", nombre: "Ingeniería Electromecánica" },
-  { sigla: "MTR", nombre: "Ingeniería Mecatrónica" },
-  { sigla: "ATZ", nombre: "Ingeniería Automotriz" },
-];
+  { sigla: "MEC", nombre: "Ingeniería Mecánica", frase: ["Diseña y", "fabrica", "piezas reales"], modo: "Diseño · Manufactura", color: "#E84848", fondo: "#2B3A2F", icono: "engranaje" },
+  { sigla: "ELM", nombre: "Ingeniería Electromecánica", frase: ["Mueve el mundo con", "energía", ""], modo: "Motores · Potencia", color: "#E8C178", fondo: "#C82830", icono: "rayo" },
+  { sigla: "MTR", nombre: "Ingeniería Mecatrónica", frase: ["Programa", "robots", "que piensan"], modo: "Control · Robótica", color: "#8AA0F0", fondo: "#18181B", icono: "chip" },
+  { sigla: "ATZ", nombre: "Ingeniería Automotriz", frase: ["Lleva la", "ingeniería", "sobre ruedas"], modo: "Vehículos · Motores", color: "#5FD3B0", fondo: "#6B4F3A", icono: "rueda" },
+] as const;
 
 export const PILARES = [
   { titulo: "Investigación", texto: "Proyectos aplicados que llegan a ferias y concursos internacionales." },

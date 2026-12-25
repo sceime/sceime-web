@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Comunicados", description: "Noticias
 export default function Comunicados() {
   return (
     <>
-      <PageHead titulo="Comunicados" texto="Noticias, convocatorias y avisos oficiales." />
+      <PageHead titulo="Lo" acento="último" kicker="Comunicados" color="#3291C4" texto="Noticias, convocatorias y avisos oficiales." />
       <div className="mx-auto max-w-3xl space-y-4 px-4">
         {COMUNICADOS.map((c) => (
           <article key={c.id} id={c.id} className="rounded-xl border border-borde bg-panel p-6">
