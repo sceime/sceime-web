@@ -4,6 +4,8 @@ import { SITE } from "@/lib/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Intro from "@/components/Intro";
+import SmoothScroll from "@/components/SmoothScroll";
+import Fx from "@/components/Fx";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -22,6 +24,8 @@ const orgJsonLd = {
   logo: `${SITE.url}/logo-sceime.png`,
   email: SITE.correo,
   parentOrganization: { "@type": "CollegeOrUniversity", name: SITE.universidad },
+  foundingDate: "2013-04-19",
+  address: { "@type": "PostalAddress", addressLocality: "La Paz", addressCountry: "BO" },
   sameAs: SITE.redes.map((r) => r.url),
 };
 
@@ -36,6 +40,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <Intro />
+        <SmoothScroll />
+        <Fx />
         <Header />
         <main>{children}</main>
         <Footer />

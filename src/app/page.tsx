@@ -1,108 +1,111 @@
 import Link from "next/link";
-import Logo from "@/components/Logo";
-import Gears from "@/components/Gears";
-import Reveal from "@/components/Reveal";
-import Ejemplo from "@/components/Ejemplo";
-import { SITE, CARRERAS, LINEAS, CURSOS, PROYECTOS, COMUNICADOS } from "@/lib/site";
-import { fecha } from "@/lib/format";
+import HeroExplode from "@/components/HeroExplode";
+import Counters from "@/components/Counters";
+import PilaresGear from "@/components/PilaresGear";
+import Tilt from "@/components/Tilt";
+import Timeline from "@/components/Timeline";
+import RocketScroll from "@/components/RocketScroll";
+import Marquee from "@/components/Marquee";
+import CircuitField from "@/components/CircuitField";
+import { SITE, CARRERAS, DESTACADOS, INVESTIGACIONES, AUTORES_INFOMATRIX, SEMINARIOS } from "@/lib/site";
+
+const TONO: Record<string, string> = { celeste: "from-celeste/30", acero: "from-acero/40", petroleo: "from-petroleo/60" };
 
 export default function Inicio() {
   return (
     <>
-      {/* Portada: el logo armado */}
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-12 md:grid-cols-2 md:pt-20">
-        <div>
-          <p className="text-sm text-celeste">{SITE.universidad} · {SITE.carreras}</p>
-          <h1 className="mt-3 text-4xl font-bold leading-tight md:text-5xl">Sociedad Científica de Estudiantes</h1>
-          <p className="mt-4 max-w-md text-lg text-gris">{SITE.descripcion}</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/cursos" className="rounded-md bg-celeste px-5 py-3 font-semibold text-noche hover:brightness-110">Ver cursos</Link>
-            <Link href="/unete" className="rounded-md border border-borde px-5 py-3 hover:bg-panel">Hazte socio</Link>
-          </div>
-        </div>
-        <Logo claro className="mx-auto w-full max-w-md" />
-      </section>
+      <HeroExplode />
 
       {/* Carreras */}
-      <section className="border-y border-borde bg-panel/50">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-px px-4 md:grid-cols-4">
+      <section className="border-y border-borde bg-panel/40">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 md:grid-cols-4">
           {CARRERAS.map((c) => (
-            <div key={c.sigla} className="py-8 text-center">
-              <p className="font-display text-3xl font-bold text-celeste">{c.sigla}</p>
+            <div key={c.sigla} className="group border-borde px-4 py-8 text-center md:border-r md:last:border-r-0">
+              <p className="font-display text-4xl font-bold text-celeste transition-transform duration-500 group-hover:-translate-y-1">{c.sigla}</p>
               <p className="mt-1 text-sm text-gris">{c.nombre}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Qué hacemos + engranajes que giran con el scroll */}
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 md:grid-cols-[1fr_1.2fr]">
-        <Gears className="mx-auto w-full max-w-sm" />
-        <div>
-          <h2 className="text-3xl font-bold">Qué hacemos</h2>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2">
-            {LINEAS.map((l) => (
-              <Reveal key={l.titulo}>
-                <h3 className="text-lg font-semibold">{l.titulo}</h3>
-                <p className="mt-1 text-sm text-gris">{l.texto}</p>
-              </Reveal>
+      {/* Quiénes somos + cifras */}
+      <section className="mx-auto max-w-6xl px-4 py-24">
+        <div className="grid gap-10 md:grid-cols-[1fr_1.3fr]">
+          <h2 className="titulo-scroll text-4xl font-bold leading-tight md:text-5xl">Fundada el {SITE.fundacion}</h2>
+          <p className="reveal text-lg text-gris">La SCEIME tiene su sede en el Instituto de Investigaciones Mecánicas y Electromecánicas (IIME), en el Campus de Cota Cota. Reúne a estudiantes que, con el acompañamiento de docentes asesores, impulsan la investigación, la formación práctica y la divulgación científica.</p>
+        </div>
+        <div className="mt-14"><Counters /></div>
+      </section>
+
+      {/* Pilares */}
+      <section className="mx-auto max-w-6xl px-4 py-16"><PilaresGear /></section>
+
+      {/* Logros destacados */}
+      <section className="mx-auto max-w-6xl px-4 py-20">
+        <h2 className="titulo-scroll text-4xl font-bold md:text-5xl">Logros que nos mueven</h2>
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {DESTACADOS.map((d) => (
+            <Tilt key={d.titulo} className="reveal">
+              <div className={`h-full border border-borde bg-gradient-to-br ${TONO[d.tono]} to-panel p-8`}>
+                <p className="font-display text-3xl font-bold tracking-wide text-cielo md:text-4xl">{d.sello}</p>
+                <h3 className="mt-6 text-2xl font-bold">{d.titulo}</h3>
+                <p className="mt-2 text-gris">{d.texto}</p>
+              </div>
+            </Tilt>
+          ))}
+        </div>
+      </section>
+
+      <Timeline />
+
+      {/* Investigación */}
+      <section className="relative overflow-hidden py-24">
+        <CircuitField density={0.5} />
+        <div className="relative mx-auto max-w-6xl px-4">
+          <p className="font-display text-sm font-semibold tracking-[0.3em] text-celeste">INVESTIGACIÓN APLICADA · INFOMATRIX 2026</p>
+          <h2 className="titulo-scroll mt-2 text-4xl font-bold md:text-5xl">Ideas que se vuelven prototipos</h2>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {INVESTIGACIONES.map((r, k) => (
+              <Tilt key={r.titulo} className="reveal">
+                <article className="h-full border border-borde bg-noche/85 p-7 backdrop-blur">
+                  <p className="font-display text-5xl font-bold text-borde">{String(k + 1).padStart(2, "0")}</p>
+                  <h3 className="mt-3 text-xl font-bold leading-snug">{r.titulo}</h3>
+                  <p className="mt-3 text-sm text-gris">{r.texto}</p>
+                  <p className="mt-5 inline-block rounded-md border border-celeste/60 px-3 py-1 font-display text-sm font-semibold text-celeste">{r.dato}</p>
+                </article>
+              </Tilt>
             ))}
           </div>
+          <p className="reveal mt-6 text-sm text-gris">Autores: {AUTORES_INFOMATRIX}.</p>
         </div>
       </section>
 
-      {/* Cursos destacados */}
-      <section className="mx-auto max-w-6xl px-4 py-12">
-        <div className="flex items-end justify-between">
-          <h2 className="text-3xl font-bold">Cursos y talleres</h2>
-          <Link href="/cursos" className="text-sm text-celeste hover:underline">Ver todos →</Link>
-        </div>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {CURSOS.slice(0, 3).map((c) => (
-            <Reveal key={c.id} className="rounded-xl border border-borde bg-panel p-5">
-              <p className="text-xs text-celeste">{c.modalidad}</p>
-              <h3 className="mt-1 text-lg font-semibold">{c.titulo}{c.ejemplo && <Ejemplo />}</h3>
-              <p className="mt-2 text-sm text-gris">{c.resumen}</p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+      <RocketScroll />
 
-      {/* Proyectos */}
-      <section className="mx-auto max-w-6xl px-4 py-12">
-        <h2 className="text-3xl font-bold">Proyectos y logros</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {PROYECTOS.map((p) => (
-            <Reveal key={p.titulo} className="rounded-xl border border-borde bg-gradient-to-br from-petroleo/40 to-panel p-6">
-              <h3 className="text-2xl font-bold">{p.titulo}</h3>
-              <p className="mt-2 text-gris">{p.texto}</p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* Comunicados */}
-      <section className="mx-auto max-w-6xl px-4 py-12">
-        <div className="flex items-end justify-between">
-          <h2 className="text-3xl font-bold">Comunicados</h2>
-          <Link href="/comunicados" className="text-sm text-celeste hover:underline">Ver todos →</Link>
-        </div>
-        <ul className="mt-6 divide-y divide-borde border-y border-borde">
-          {COMUNICADOS.slice(0, 3).map((c) => (
-            <li key={c.id} className="py-4">
-              <p className="text-xs text-gris">{fecha(c.fecha)}</p>
-              <p className="mt-1 font-semibold">{c.titulo}{c.ejemplo && <Ejemplo />}</p>
+      {/* MecaFest */}
+      <section className="mx-auto max-w-6xl px-4 py-24">
+        <p className="font-display text-sm font-semibold tracking-[0.3em] text-celeste">MECAFEST 2026 · CIENCIA &amp; ROBÓTICA</p>
+        <h2 className="titulo-scroll mt-2 text-4xl font-bold md:text-5xl">Seminarios internacionales</h2>
+        <ol className="mt-10 divide-y divide-borde border-y border-borde">
+          {SEMINARIOS.map((s) => (
+            <li key={s.dia} className="reveal group grid gap-2 py-6 transition-colors hover:bg-panel/50 md:grid-cols-[120px_1fr_auto] md:items-center md:px-4">
+              <span className="font-display text-2xl font-bold text-celeste">{s.dia}</span>
+              <span className="text-lg font-semibold transition-transform duration-300 group-hover:translate-x-2">{s.titulo}</span>
+              <span className="text-sm text-gris">{s.ponente}</span>
             </li>
           ))}
-        </ul>
+        </ol>
       </section>
 
+      <Marquee />
+
       {/* Únete */}
-      <section className="mx-auto max-w-6xl px-4 py-12">
-        <div className="rounded-2xl bg-acero px-6 py-10 text-center md:px-12">
-          <h2 className="text-3xl font-bold">Súmate a la sociedad</h2>
-          <p className="mx-auto mt-2 max-w-lg text-cielo">Proyectos reales, máquinas, competencias y certificados por tus horas.</p>
-          <Link href="/unete" className="mt-6 inline-block rounded-md bg-noche px-6 py-3 font-semibold hover:bg-panel">Cómo unirme</Link>
+      <section className="mx-auto max-w-6xl px-4 py-24">
+        <div className="relative overflow-hidden rounded-3xl bg-acero px-6 py-16 text-center md:px-12">
+          <CircuitField density={0.7} />
+          <h2 className="titulo-scroll relative text-4xl font-bold md:text-5xl">Tu próximo proyecto empieza aquí</h2>
+          <p className="relative mx-auto mt-3 max-w-lg text-cielo">Máquinas, competencias, cursos con certificado y un equipo que construye.</p>
+          <Link href="/unete" className="magnet relative mt-8 inline-block rounded-full bg-noche px-8 py-4 font-semibold hover:bg-panel">Quiero unirme</Link>
         </div>
       </section>
     </>

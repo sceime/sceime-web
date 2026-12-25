@@ -14,6 +14,7 @@ export default function Intro() {
     try { vista = sessionStorage.getItem("sceime-intro") === "1"; } catch {}
     if (vista) return;
     setEstado("visible");
+    document.documentElement.style.overflow = "hidden";
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const t = setTimeout(() => cerrar(), reduce ? 1200 : 4200);
     return () => clearTimeout(t);
@@ -21,7 +22,9 @@ export default function Intro() {
 
   function cerrar() {
     try { sessionStorage.setItem("sceime-intro", "1"); } catch {}
+    document.documentElement.style.overflow = "";
     setEstado("saliendo");
+    window.dispatchEvent(new Event("sceime-intro-fin"));
   }
 
   if (estado === "oculta") return null;

@@ -1,6 +1,7 @@
 // Todo el contenido editable de la página vive aquí.
 // Para cambiar un texto, un curso o un producto, edita este archivo y guarda: la página se actualiza sola.
 // Lo marcado con `ejemplo: true` es contenido de muestra: reemplázalo por el real antes de difundir la página.
+// Fuente de los datos reales: "Memoria de actividades 2025–2026" (Canva de la SCEIME).
 
 export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://sceime.netlify.app",
@@ -8,19 +9,21 @@ export const SITE = {
   nombre: "Sociedad Científica de Estudiantes de Ingeniería Mecánica y Electromecánica",
   carreras: "MEC · ELM · MTR · ATZ",
   universidad: "Universidad Mayor de San Andrés",
-  sede: "IIME, Facultad de Ingeniería — La Paz, Bolivia",
+  sede: "IIME · Campus Universitario de Cota Cota, La Paz",
+  fundacion: "19 de abril de 2013",
   descripcion:
-    "Sociedad científica estudiantil de Mecánica, Electromecánica, Mecatrónica y Automotriz de la UMSA. Proyectos, competencias, cursos y emprendimientos con las máquinas del instituto.",
+    "Desde 2013 reunimos a estudiantes de ingeniería de la UMSA para investigar, fabricar, competir y divulgar ciencia, con el acompañamiento de docentes asesores del IIME.",
   correo: "sceime.umsa@gmail.com",
   redes: [{ nombre: "TikTok", url: "https://www.tiktok.com/@sociedad_cientifica_mec", usuario: "@sociedad_cientifica_mec" }],
 };
 
 export const NAV = [
   { href: "/", label: "Inicio" },
-  { href: "/comunicados", label: "Comunicados" },
+  { href: "/trayectoria", label: "Trayectoria" },
+  { href: "/proyectos", label: "Proyectos" },
   { href: "/cursos", label: "Cursos" },
   { href: "/tienda", label: "Tienda" },
-  { href: "/proyectos", label: "Proyectos" },
+  { href: "/comunicados", label: "Comunicados" },
   { href: "/nosotros", label: "Nosotros" },
 ];
 
@@ -31,12 +34,68 @@ export const CARRERAS = [
   { sigla: "ATZ", nombre: "Ingeniería Automotriz" },
 ];
 
-export const LINEAS = [
-  { titulo: "Cohetería y competencias", texto: "Diseñamos, fabricamos y competimos. Participamos en el BARC 2026 (Bolivian Aerospace Rocketry Challenge)." },
-  { titulo: "Cursos y talleres", texto: "Formación práctica dictada por estudiantes para estudiantes, presencial y virtual." },
-  { titulo: "Proyectos y emprendimientos", texto: "Productos fabricados con las máquinas disponibles para financiar a la sociedad y a sus socios." },
-  { titulo: "STEM con colegios", texto: "Llevamos la ingeniería a estudiantes de secundaria." },
+export const PILARES = [
+  { titulo: "Investigación", texto: "Proyectos aplicados que llegan a ferias y concursos internacionales." },
+  { titulo: "Formación", texto: "Cursos, talleres y seminarios con certificado de carga horaria." },
+  { titulo: "Competencias", texto: "Cohetería, robótica e innovación, dentro y fuera de Bolivia." },
+  { titulo: "Divulgación", texto: "Ferias y exposiciones para acercar la ingeniería al público." },
+  { titulo: "Comunidad", texto: "Red con otras sociedades científicas y ramas IEEE de la UMSA." },
 ];
+
+export const CIFRAS = [
+  { n: 7, t: "competencias nacionales e internacionales" },
+  { n: 4, t: "podios y reconocimientos" },
+  { n: 3, t: "ferias y exposiciones" },
+  { n: 3, t: "investigaciones aplicadas" },
+  { n: 4, t: "seminarios internacionales" },
+];
+
+export const DESTACADOS = [
+  { sello: "TOP 10", titulo: "LASC Brasil 2026", texto: "Con Gravity Space y el cohete experimental Project ARK: primer equipo boliviano en esta competencia.", tono: "celeste" },
+  { sello: "1 ORO · 2 BRONCES", titulo: "Infomatrix Sudamérica 2026", texto: "Miembros premiados en la etapa nacional, con tres proyectos de investigación.", tono: "acero" },
+  { sello: "2 AÑOS EN EL PODIO", titulo: "Rally Latinoamericano de Innovación", texto: "2.º lugar en 2025 y ganadores de la sede UMSA en 2026, en innovación e impacto social.", tono: "petroleo" },
+  { sello: "AMBASSADOR", titulo: "HR FEST 2026", texto: "Nombramiento oficial como Student Branch Ambassador de la conferencia internacional de robótica humanoide.", tono: "acero" },
+];
+
+export type Hito = { fecha: string; eje: string; titulo: string; lugar: string; texto: string; sello?: string };
+export const HITOS: Hito[] = [
+  { fecha: "May 2025", eje: "Comunidad", titulo: "Encuentro de Sociedades Científicas", lugar: "Parque de Pura Pura, La Paz", texto: "45 participantes de sociedades científicas y ramas IEEE de la UMSA." },
+  { fecha: "May 2025", eje: "Competencias", titulo: "Global Hackathon Bolivia y Robopalooza 2025", lugar: "La Paz", texto: "Reto «Isotopes for Society» y un robot de telepresencia operado de forma remota desde La Paz." },
+  { fecha: "Jun 2025", eje: "Divulgación", titulo: "Feria de Ciencias La Paz", lugar: "Centro Boliviano Americano", texto: "Stand con los proyectos de la gestión." },
+  { fecha: "Sep 2025", eje: "Formación", titulo: "Curso de soldadura para socios", lugar: "Taller del IIME", texto: "Formación práctica con equipo de protección y supervisión técnica." },
+  { fecha: "Oct 2025", eje: "Competencias", titulo: "Rally Latinoamericano de Innovación 2025", lugar: "Sede UMSA", texto: "Equipo «Los Espectrales», junto a SOCEIQAAP.", sello: "2.º LUGAR" },
+  { fecha: "Oct 2025", eje: "Divulgación", titulo: "FEXIING", lugar: "Plaza del Bicentenario", texto: "Feria coorganizada con IEEE Student Branch UMSA, SCEIE y SOCEIQAAP." },
+  { fecha: "Nov 2025", eje: "Divulgación", titulo: "ExpoUMSA 2025", lugar: "Hotel Real Plaza, La Paz", texto: "Stand IIME–SCEIME con prototipos, entre ellos un robot que fue a Egipto." },
+  { fecha: "Mar 2026", eje: "Competencias", titulo: "Infomatrix Sudamérica – Bolivia 2026", lugar: "Universidad Católica Boliviana", texto: "Tres proyectos presentados en el XX Concurso Iberoamericano.", sello: "1 ORO · 2 BRONCES" },
+  { fecha: "2026", eje: "Formación", titulo: "Curso de robótica para niños", lugar: "IIME", texto: "Electrónica, programación y construcción de robots para niñas y niños." },
+  { fecha: "Ago 2026", eje: "Competencias", titulo: "BARC 2026", lugar: "La Paz y Sucre", texto: "Bolivian Aerospace Rocketry Challenge: diseñar, construir y lanzar un cohete propio." },
+  { fecha: "Ago 2026", eje: "Comunidad", titulo: "Bienvenida a nuevos miembros", lugar: "IIME", texto: "Presentación de la directiva, nuevos proyectos y lanzamiento de cohetes de agua." },
+  { fecha: "Sep 2026", eje: "Competencias", titulo: "Latin American Space Challenge", lugar: "Iacanga, São Paulo, Brasil", texto: "Con Gravity Space y el cohete Project ARK.", sello: "TOP 10" },
+  { fecha: "Oct 2026", eje: "Competencias", titulo: "Rally Latinoamericano de Innovación 2026", lugar: "Sede UMSA", texto: "Equipo Altiplano 360: bioplástico PHA a partir de aceite de cocina usado.", sello: "GANADORES" },
+  { fecha: "Oct 2026", eje: "Formación", titulo: "MecaFest 2026 · Ciencia & Robótica", lugar: "Virtual", texto: "Cuatro seminarios con expositores de Bolivia y Colombia, junto a Nova Forge y con respaldo de IEEE." },
+  { fecha: "2026", eje: "Internacional", titulo: "HR FEST 2026", lugar: "Conferencia internacional", texto: "La SCEIME, Student Branch Ambassador.", sello: "AMBASSADOR" },
+];
+
+export const INVESTIGACIONES = [
+  { titulo: "Materiales conductores poliméricos para sensores flexibles", texto: "Compuesto laminar de PVA y grafito, sin sala blanca. Sensor de flexión aplicado a un guante, con modelo polinómico de correlación superior al 90 %.", dato: "> 90 % correlación" },
+  { titulo: "Robot bípedo con ruedas a partir de componentes reutilizados", texto: "Robot de 80 cm y 6 GDL con motores hub de hoverboard, validado por elementos finitos.", dato: "FS mín. 2,15" },
+  { titulo: "Robot flexible tipo enredadera para ambientes confinados", texto: "Arquitectura híbrida rígido–blanda con tentáculo neumático en espiral logarítmica para ductos y estructuras colapsadas.", dato: "Rígido + blando" },
+];
+export const AUTORES_INFOMATRIX = "A. Sánchez Guachalla, C. Astilla Cruz y D. Valle Julián";
+
+export const COHETERIA = [
+  { titulo: "BARC 2026", texto: "Competencia nacional de cohetería experimental, con sedes simultáneas en La Paz y Sucre (15 y 16 de agosto de 2026)." },
+  { titulo: "LASC Brasil 2026 · Project ARK", texto: "Miembros de la SCEIME en Gravity Space, equipo universitario que llevó a Brasil su cohete experimental. Top 10, categoría cohetes sólidos." },
+];
+
+export const SEMINARIOS = [
+  { dia: "27 OCT", titulo: "Tecnologías de posicionamiento para robots móviles", ponente: "Univ. Yahuar Gerardo Angles Quispe · UMSA" },
+  { dia: "28 OCT", titulo: "Procesamiento de imágenes y visión artificial aplicada a sistemas robóticos", ponente: "Ing. Diana Karolina Costas Saavedra · UMSA" },
+  { dia: "29 OCT", titulo: "Visión artificial aplicada a la robótica y gemelos digitales", ponente: "Ing. Daniel Robayo Rodríguez · P. U. Javeriana, Colombia" },
+  { dia: "30 OCT", titulo: "Mecanismo de un robot esférico tipo BB-8", ponente: "Ing. José Robayo · P. U. Javeriana, Colombia" },
+];
+
+export const ALIADOS = ["IIME UMSA", "IEEE Student Branch UMSA", "IEEE ComSoc UMSA", "SOCEIQAAP", "SCEIE", "Nova Forge", "Gravity Space", "HR FEST"];
 
 // Pega aquí el enlace del Google Form de cada curso o producto. Vacío = el botón aparece como "Inscripciones pronto".
 export type Curso = { id: string; titulo: string; modalidad: "Presencial" | "Virtual"; fecha: string; precioSocio: number; precioExterno: number; resumen: string; form: string; ejemplo?: boolean };
@@ -55,12 +114,10 @@ export const PRODUCTOS: Producto[] = [
 
 export type Comunicado = { id: string; fecha: string; titulo: string; texto: string; ejemplo?: boolean };
 export const COMUNICADOS: Comunicado[] = [
-  { id: "directiva-2027", fecha: "2026-12-25", titulo: "Nueva directiva 2027", texto: "La SCEIME inicia la gestión 2027 con un plan de trabajo enfocado en proyectos, cursos y emprendimiento.", ejemplo: true },
-  { id: "pagina-web", fecha: "2026-12-25", titulo: "Lanzamos nuestra página web", texto: "Desde aquí podrás inscribirte a cursos, comprar en la tienda y verificar certificados.", ejemplo: true },
-];
-
-export const PROYECTOS = [
-  { titulo: "BARC 2026", texto: "Participación en el Bolivian Aerospace Rocketry Challenge, competencia nacional de cohetería (agosto 2026, La Paz y Sucre)." },
+  { id: "hr-fest-2026", fecha: "2026", titulo: "La SCEIME, Student Branch Ambassador de HR FEST 2026", texto: "Nombramiento oficial que integra a la sociedad a la red internacional de robótica humanoide, innovación y liderazgo científico." },
+  { id: "mecafest-2026", fecha: "Octubre 2026", titulo: "MecaFest 2026 · Ciencia & Robótica", texto: "Ciclo de cuatro seminarios virtuales del 27 al 30 de octubre, con expositores de Bolivia y Colombia y certificado de carga horaria." },
+  { id: "rally-2026", fecha: "Octubre 2026", titulo: "Ganadores del Rally Latinoamericano de Innovación 2026", texto: "Equipo Altiplano 360, con la SOCEIQAAP: segundo año consecutivo en el podio." },
+  { id: "lasc-2026", fecha: "Septiembre 2026", titulo: "Top 10 en el Latin American Space Challenge", texto: "Miembros de la SCEIME en Gravity Space llevaron a Brasil el cohete Project ARK." },
 ];
 
 export const DIRECTIVA = [
