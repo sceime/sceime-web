@@ -5,18 +5,10 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CARRERAS, SITE } from "@/lib/site";
 import Mascota from "./Mascota";
+import Icono from "./Icono";
+import { gearPath } from "@/lib/gear";
 
-const HERRAMIENTA = { engranaje: "llave", rayo: "rayo", chip: "chip", rueda: "rueda" } as const;
-
-// Posición de cada tarjeta en el abanico: x, y en %, giro y profundidad para el parallax.
-const ABANICO = [
-  { x: 0, y: 2, r: -6, z: 2, d: 18 },
-  { x: 52, y: -2, r: 5, z: 1, d: 10 },
-  { x: 54, y: 51, r: -4, z: 4, d: 26 },
-  { x: 3, y: 54, r: 4, z: 3, d: 14 },
-];
-
-/** Portada crema: título con palabra en cursiva y un abanico de tarjetas, una por carrera, que flotan y siguen al mouse. */
+/** Portada crema: título con palabra en cursiva y la mascota de la SCEIME, que mira al mouse, salta al tocarla y tiene a las cuatro carreras girando a su alrededor. */
 export default function Hero() {
   const raiz = useRef<HTMLElement>(null);
 
@@ -24,35 +16,47 @@ export default function Hero() {
     gsap.registerPlugin(ScrollTrigger);
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ctx = gsap.context(() => {
-      const cartas = gsap.utils.toArray<HTMLElement>(".carta");
       const entrada = gsap.timeline({ paused: true })
         .from(".h-linea > span", { yPercent: 115, duration: 1.05, stagger: 0.09, ease: "power4.out" })
-        .from(".h-subraya", { scaleX: 0, transformOrigin: "0 50%", duration: 0.8, ease: "power3.inOut" }, "-=0.5")
         .from(".h-fade", { y: 22, opacity: 0, duration: 0.8, stagger: 0.1, ease: "power3.out" }, "-=0.7")
-        .from(cartas, { y: 260, x: () => gsap.utils.random(-120, 120), rotation: () => gsap.utils.random(-40, 40), opacity: 0, duration: 1.3, stagger: 0.12, ease: "expo.out" }, 0.15);
+        .from(".h-masc", { y: 220, scale: 0.6, opacity: 0, duration: 1.2, ease: "back.out(1.5)" }, 0.2)
+        .from(".h-insignia", { scale: 0, opacity: 0, duration: 0.7, stagger: 0.1, ease: "back.out(2)" }, 0.7)
+        .from(".h-aro", { scale: 0.4, opacity: 0, rotation: -90, duration: 1.4, ease: "expo.out" }, 0.3);
       let vista = false;
       try { vista = sessionStorage.getItem("sceime-intro") === "1"; } catch {}
       if (reduce) { entrada.progress(1); return; }
       if (vista) entrada.play(); else addEventListener("sceime-intro-fin", () => entrada.play(), { once: true });
 
-      // Flotan suave, cada una a su ritmo
-      cartas.forEach((c, i) => gsap.to(c.querySelector(".carta-flota"), { y: -12, rotation: i % 2 ? 1.2 : -1.2, duration: 2.6 + i * 0.4, repeat: -1, yoyo: true, ease: "sine.inOut" }));
-
-      // Parallax del mouse por profundidad
-      const movs = cartas.map((c, i) => ({ x: gsap.quickTo(c, "x", { duration: 0.9, ease: "power3" }), y: gsap.quickTo(c, "y", { duration: 0.9, ease: "power3" }), d: ABANICO[i].d }));
+      // La mascota mira al mouse y se inclina hacia él
+      const m = raiz.current!.querySelector<HTMLElement>(".h-masc")!;
+      const rot = gsap.quickTo(m, "rotation", { duration: 0.8, ease: "power3" });
+      const mx = gsap.quickTo(m, "x", { duration: 1, ease: "power3" });
       const blobs = gsap.utils.toArray<HTMLElement>(".h-blob").map((b, i) => ({ x: gsap.quickTo(b, "x", { duration: 2 }), y: gsap.quickTo(b, "y", { duration: 2 }), d: (i + 1) * 30 }));
       const mover = (e: PointerEvent) => {
+        const r = m.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) / innerWidth, dy = (e.clientY - (r.top + r.height * 0.3)) / innerHeight;
+        m.style.setProperty("--mx", String(Math.max(-1, Math.min(1, dx * 2.2))));
+        m.style.setProperty("--my", String(Math.max(-1, Math.min(1, dy * 2.2))));
+        rot(dx * 10); mx(dx * 40);
         const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
-        movs.forEach((m) => { m.x(nx * m.d * 2); m.y(ny * m.d * 2); });
         blobs.forEach((b) => { b.x(nx * b.d); b.y(ny * b.d); });
       };
       addEventListener("pointermove", mover);
 
-      // Al bajar, el abanico se abre y se aleja
+      // Al tocarla da un salto con giro
+      const saltar = () => gsap.timeline()
+        .to(m, { y: -90, scaleY: 1.06, duration: 0.35, ease: "power2.out" })
+        .to(m.querySelector("svg"), { rotation: 360, transformOrigin: "50% 60%", duration: 0.6, ease: "power2.inOut" }, 0)
+        .to(m, { y: 0, scaleY: 1, duration: 0.5, ease: "bounce.out" })
+        .set(m.querySelector("svg"), { rotation: 0 });
+      m.addEventListener("click", saltar);
+
+      // Al bajar, la mascota se despide rodando y el aro se abre
       const st = gsap.timeline({ scrollTrigger: { trigger: raiz.current, start: "top top", end: "bottom top", scrub: 0.6 } });
-      cartas.forEach((c, i) => st.to(c.querySelector(".carta-abre"), { xPercent: (i - 1.5) * 40, yPercent: -40 - i * 18, rotation: ABANICO[i].r * 3, ease: "none" }, 0));
-      st.to(".h-texto", { yPercent: -18, opacity: 0.2, ease: "none" }, 0);
-      return () => removeEventListener("pointermove", mover);
+      st.to(".h-escena", { yPercent: 30, scale: 0.85, ease: "none" }, 0)
+        .to(".h-aro", { scale: 1.5, opacity: 0, ease: "none" }, 0)
+        .to(".h-texto", { yPercent: -18, opacity: 0.2, ease: "none" }, 0);
+      return () => { removeEventListener("pointermove", mover); m.removeEventListener("click", saltar); };
     }, raiz);
     return () => ctx.revert();
   }, []);
@@ -84,30 +88,41 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative mx-auto aspect-[1/1.2] w-full max-w-[540px]" style={{ perspective: "1200px" }}>
-          {CARRERAS.map((c, i) => {
-            const a = ABANICO[i];
-            return (
-              <div key={c.sigla} className="carta absolute w-[45%]" style={{ left: `${a.x}%`, top: `${a.y}%`, zIndex: a.z }}>
-                <div className="carta-abre">
-                  <div className="carta-flota">
-                    <Link href="/nosotros" style={{ background: c.fondo, rotate: `${a.r}deg` }}
-                      className="group relative block aspect-[3/4] overflow-hidden rounded-[22px] p-5 text-white shadow-[0_30px_60px_-20px_rgba(24,24,27,.55)] transition-[rotate,translate,scale] duration-500 hover:z-10 hover:!rotate-0 hover:-translate-y-3 hover:scale-[1.04]">
-                      <div className="flex items-start justify-between font-mono text-[10px] tracking-[0.25em] text-white/70"><span>{c.modo.toUpperCase()}</span><span aria-hidden="true">↗</span></div>
-                      <p className="mt-5 font-display text-[clamp(1.05rem,2vw,1.45rem)] leading-[1.12]">
-                        {c.frase[0]} <em className="italic underline decoration-2 underline-offset-4" style={{ color: c.color }}>{c.frase[1]}</em> {c.frase[2]}
-                      </p>
-                      <Mascota herramienta={HERRAMIENTA[c.icono]} color={c.color} idx={i} className="absolute -bottom-1 right-1 h-[58%] w-auto transition-transform duration-500 group-hover:-translate-y-2 group-hover:scale-105" />
-                      <div className="absolute bottom-5 left-6">
-                        <span className="font-mono text-[10px] tracking-[0.25em] text-white/80">{c.sigla}</span>
-                        <span className="mt-1.5 block h-[2px] w-8" style={{ background: c.color }} />
-                      </div>
+        <div className="h-escena relative mx-auto aspect-square w-full max-w-[540px]">
+          {/* Engranaje grande que gira detrás */}
+          <svg viewBox="-260 -260 520 520" className="h-aro pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
+            <g className="[animation:giro_40s_linear_infinite]" style={{ transformBox: "fill-box", transformOrigin: "center" }}>
+              <path d={gearPath(24, 205, 26)} fill="none" stroke="#18181B" strokeOpacity=".12" strokeWidth="2" strokeLinejoin="round" />
+              <circle r="150" fill="none" stroke="#3291C4" strokeOpacity=".25" strokeWidth="1.5" strokeDasharray="4 10" />
+            </g>
+            <circle r="120" fill="url(#h-luz)" />
+            <defs><radialGradient id="h-luz"><stop offset="0" stopColor="#8AA0F0" stopOpacity=".45" /><stop offset="1" stopColor="#8AA0F0" stopOpacity="0" /></radialGradient></defs>
+          </svg>
+
+          {/* Las cuatro carreras en órbita */}
+          <div className="absolute inset-[4%] [animation:giro_36s_linear_infinite]">
+            {CARRERAS.map((c, i) => {
+              const a = (i * 90 - 45) * (Math.PI / 180);
+              return (
+                <div key={c.sigla} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${50 + Math.cos(a) * 46}%`, top: `${50 + Math.sin(a) * 46}%` }}>
+                  <div className="[animation:giro_36s_linear_infinite_reverse]"><div className="h-insignia">
+                    <Link href="/nosotros" className="group relative flex h-[72px] w-[72px] flex-col items-center justify-center rounded-full border bg-white/80 shadow-[0_12px_30px_-12px_rgba(24,24,27,.4)] transition-transform duration-300 hover:scale-125"
+                      style={{ borderColor: c.color }} aria-label={c.nombre}>
+                      <Icono tipo={c.icono} color={c.color} grosor={7} className="h-8 w-8" />
+                      <span className="mt-0.5 font-mono text-[10px] font-medium tracking-[0.15em]" style={{ color: c.color === "#E8C178" ? "#B8862F" : c.color }}>{c.sigla}</span>
+                      <span className="pointer-events-none absolute top-full mt-2 whitespace-nowrap rounded-full bg-carbon px-3 py-1 text-xs text-crema opacity-0 transition-opacity group-hover:opacity-100">{c.nombre}</span>
                     </Link>
-                  </div>
+                  </div></div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
+
+          {/* Mascota */}
+          <button className="h-masc absolute left-1/2 top-1/2 w-[52%] -translate-x-1/2 -translate-y-[54%] cursor-pointer" aria-label="Mascota de la SCEIME: tócala para que salte">
+            <Mascota herramienta="ninguna" color="#E84848" className="h-auto w-full" />
+          </button>
+          <p className="h-fade absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.25em] text-carbon/50">Tócame · 4 carreras, 1 equipo</p>
         </div>
       </div>
     </section>

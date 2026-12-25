@@ -5,7 +5,7 @@ import Logo from "./Logo";
  * Cada carrera lo muestra con su herramienta. Parpadea, flota y saluda.
  */
 export default function Mascota({ herramienta = "llave", color = "#E84848", className = "", idx = 0 }:
-  { herramienta?: "llave" | "rayo" | "chip" | "rueda"; color?: string; className?: string; idx?: number }) {
+  { herramienta?: "llave" | "rayo" | "chip" | "rueda" | "ninguna"; color?: string; className?: string; idx?: number }) {
   const d = `${idx * -0.7}s`;
   return (
     <svg viewBox="0 0 220 260" className={`overflow-visible ${className}`} aria-hidden="true">
@@ -46,11 +46,13 @@ export default function Mascota({ herramienta = "llave", color = "#E84848", clas
           <rect x="52" y="22" width="116" height="96" rx="42" fill={`url(#m-cuerpo-${idx})`} />
           <rect x="64" y="34" width="92" height="72" rx="32" fill={`url(#m-cara-${idx})`} />
           <ellipse cx="88" cy="50" rx="14" ry="6" fill="#fff" opacity=".12" />
+          <g style={{ transform: "translate(calc(var(--mx, 0) * 9px), calc(var(--my, 0) * 6px))", transition: "transform .25s ease-out" }}>
           <g className="m-ojos" style={{ transformOrigin: "110px 64px", animationDelay: d }}>
             <path d="M84 68q8-12 16 0M120 68q8-12 16 0" fill="none" stroke="#FF9A3C" strokeWidth="5.5" strokeLinecap="round" />
           </g>
           <path d="M96 82q14 14 28 0" fill="none" stroke="#FF9A3C" strokeWidth="5.5" strokeLinecap="round" />
           <circle cx="80" cy="84" r="4" fill="#FF9A3C" opacity=".35" /><circle cx="140" cy="84" r="4" fill="#FF9A3C" opacity=".35" />
+          </g>
         </g>
       </g>
     </svg>

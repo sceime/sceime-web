@@ -1,8 +1,8 @@
 import { gearPath } from "@/lib/gear";
 
 /** Dibujos de línea para las tarjetas de carrera. */
-export default function Icono({ tipo, color, className = "" }: { tipo: string; color: string; className?: string }) {
-  const s = { fill: "none", stroke: color, strokeWidth: 3, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+export default function Icono({ tipo, color, className = "", grosor = 3 }: { tipo: string; color: string; className?: string; grosor?: number }) {
+  const s = { fill: "none", stroke: color, strokeWidth: grosor, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   return (
     <svg viewBox="-60 -60 120 120" className={className} aria-hidden="true">
       {tipo === "engranaje" && (<g className="origin-center [animation:giro_14s_linear_infinite]"><path d={gearPath(12, 38, 10)} {...s} /><circle r="14" {...s} /></g>)}
