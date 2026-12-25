@@ -102,3 +102,23 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes blob { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(6%,-4%) scale(1.08); } 66% { transform: translate(-5%,5%) scale(.95); } }
 .blob { animation: blob 18s ease-in-out infinite; will-change: transform; }
 html.cambiando-tema, html.cambiando-tema * { transition: background-color .45s ease, color .45s ease, border-color .45s ease !important; }
+/* Pulsos de luz en los circuitos del logo */
+.pulso { stroke-dasharray: 9 91; stroke-dashoffset: 100; animation: pulso 2.2s cubic-bezier(.5,0,.5,1) infinite; }
+@keyframes pulso { from { stroke-dashoffset: 100; opacity: 1; } 85% { opacity: 1; } to { stroke-dashoffset: -8; opacity: 0; } }
+.nodo-luz { opacity: 0; animation: nodoluz 2.2s ease-in-out infinite; }
+@keyframes nodoluz { 0%, 70% { opacity: 0; } 85% { opacity: 1; } 100% { opacity: 0; } }
+/* Mascota */
+.m-flota { animation: mflota 3.2s ease-in-out infinite; }
+@keyframes mflota { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+.m-sombra { transform-origin: 110px 250px; animation: msombra 3.2s ease-in-out infinite; }
+@keyframes msombra { 0%,100% { transform: scaleX(1); opacity: .25; } 50% { transform: scaleX(.85); opacity: .15; } }
+.m-saludo { animation: msaludo 1.6s ease-in-out infinite; }
+@keyframes msaludo { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 75% { transform: rotate(10deg); } }
+.m-ojos { animation: mojos 4.5s infinite; }
+@keyframes mojos { 0%,92%,100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+.m-cabeza { animation: mcabeza 6s ease-in-out infinite; }
+@keyframes mcabeza { 0%,100% { transform: rotate(0); } 30% { transform: rotate(-4deg); } 60% { transform: rotate(3deg); } }
+.m-brazo-izq { animation: mbrazo 3.2s ease-in-out infinite; }
+@keyframes mbrazo { 0%,100% { transform: rotate(0); } 50% { transform: rotate(6deg); } }
+.m-giro { animation: giro 2.4s linear infinite; }
+.carta:hover .m-saludo { animation-duration: .7s; }

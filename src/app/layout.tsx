@@ -6,6 +6,7 @@ import "@fontsource/poppins/500.css";
 import "@fontsource/poppins/600.css";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
+import "@fontsource/josefin-sans/700.css";
 import "./globals.css";
 import { SITE } from "@/lib/site";
 import Header from "@/components/Header";

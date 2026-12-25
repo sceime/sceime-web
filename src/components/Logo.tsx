@@ -1,31 +1,60 @@
-import { LOGO_PARTS, LOGO_VIEWBOX } from "@/lib/logo-paths";
+import { CUARTO, EJE, NODOS_D, ONDAS, PISTAS_D, TEXTO, VB, engranaje } from "@/lib/logo-limpio";
 
-const ARCS = ["arc-g1", "arc-g2", "arc-g3", "arc-b1", "arc-b2", "arc-b3"] as const;
-export const EJE = { x: 342, y: 414 }; // centro del engranaje en el viewBox del logo
+export { EJE };
+const GEAR_D = engranaje();
 
-/** Engranaje completo de 8 dientes: el cuarto del logo repetido cada 90°. */
+/** Engranaje completo de 8 dientes, geometría exacta. */
 export function EngranajeCompleto({ fill }: { fill: string }) {
-  return <>{[0, 90, 180, 270].map((a) => <path key={a} d={LOGO_PARTS.gear.d} style={{ fill, stroke: fill }} strokeWidth="9" strokeLinejoin="round" fillRule="evenodd" transform={`rotate(${a} ${EJE.x} ${EJE.y})`} />)}</>;
+  return <path d={GEAR_D} fillRule="evenodd" style={{ fill, stroke: fill }} strokeWidth="5" strokeLinejoin="round" />;
 }
 
-/** Logo oficial por piezas. `claro` = versión para fondo oscuro. `giro` = el engranaje gira dentro de su cuarto con la variable --giro. */
-export default function Logo({ claro = false, sinTexto = false, giro = false, id, className = "" }: { claro?: boolean; sinTexto?: boolean; giro?: boolean; id?: string; className?: string }) {
-  const p = LOGO_PARTS;
-  const gearFill = claro ? "#F5F1E8" : p.gear.fill;
-  const clip = `${id ?? "logo"}-cuarto`;
+/** Circuitos con pulsos de luz que viajan desde el engranaje hasta cada nodo. */
+export function Circuitos({ color, brillo = false, id = "c" }: { color: string; brillo?: boolean; id?: string }) {
   return (
-    <svg id={id} viewBox={sinTexto ? "0 0 675 420" : LOGO_VIEWBOX} className={className} role="img" aria-label="Logo de la Sociedad Científica MEC · ELM · MTR · ATZ UMSA">
-      {ARCS.map((k) => <path key={k} d={p[k].d} fill={p[k].fill} fillRule="evenodd" />)}
-      {giro ? (
-        <>
-          <clipPath id={clip}><rect x={EJE.x - 1} y="0" width="400" height={EJE.y + 1} /></clipPath>
-          <g clipPath={`url(#${clip})`}>
-            <g style={{ transformBox: "view-box", transformOrigin: `${EJE.x}px ${EJE.y}px`, transform: "rotate(var(--giro, 0deg))" }}><EngranajeCompleto fill={gearFill} /></g>
-          </g>
-        </>
-      ) : <path d={p.gear.d} fill={gearFill} fillRule="evenodd" />}
-      <path d={p.circuits.d} fill={claro ? "#3291C4" : p.circuits.fill} fillRule="evenodd" />
-      {!sinTexto && <path d={p.text.d} fill={claro ? "#F5F1E8" : p.text.fill} fillRule="evenodd" />}
+    <g>
+      <path d={PISTAS_D} fill="none" style={{ stroke: color }} strokeWidth="8" />
+      <path d={NODOS_D} fill="none" style={{ stroke: color }} strokeWidth="6.5" strokeLinejoin="round" />
+      {brillo && (
+        <g filter={`url(#${id}-halo)`}>
+          <defs>
+            <filter id={`${id}-halo`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+          </defs>
+          {PISTAS_D.split(" M").map((d, i) => (
+            <path key={i} d={i ? `M${d}` : d} pathLength={100} fill="none" stroke="#E6F4FF" strokeWidth="6" strokeLinecap="round"
+              className="pulso" style={{ animationDelay: `${(i * 0.37) % 2.2}s` }} />
+          ))}
+          <path d={NODOS_D} fill="none" stroke="#BFE3FF" strokeWidth="5" className="nodo-luz" />
+        </g>
+      )}
+    </g>
+  );
+}
+
+/** Logo oficial redibujado. `claro` = para fondo oscuro. `giro` = el engranaje gira con --giro. `brillo` = circuitos con luz. */
+export default function Logo({ claro = false, sinTexto = false, giro = false, brillo = false, id = "logo", className = "", ancho, alto }:
+  { claro?: boolean; sinTexto?: boolean; giro?: boolean; brillo?: boolean; id?: string; className?: string; ancho?: number; alto?: number }) {
+  const gear = claro ? "#F5F1E8" : "#0F1629";
+  const circ = claro ? "#3291C4" : "#0F1629";
+  const txt = claro ? "#F5F1E8" : "#050505";
+  return (
+    <svg id={id} viewBox={sinTexto ? "0 0 675 420" : VB} width={ancho} height={alto} className={className} role="img" aria-label="Logo de la Sociedad Científica MEC · ELM · MTR · ATZ UMSA">
+      <defs><clipPath id={`${id}-cuarto`}><rect x={CUARTO.x} y={CUARTO.y} width={CUARTO.w} height={CUARTO.h} /></clipPath></defs>
+      {ONDAS.map((o) => <path key={o.id} d={o.d} fill={o.fill} stroke={o.fill} strokeWidth="4" strokeLinejoin="round" />)}
+      <Circuitos color={circ} brillo={brillo} id={id} />
+      <g clipPath={`url(#${id}-cuarto)`}>
+        <g style={giro ? { transformBox: "view-box", transformOrigin: `${EJE.x}px ${EJE.y}px`, transform: "rotate(var(--giro, 0deg))" } : undefined}>
+          <EngranajeCompleto fill={gear} />
+        </g>
+      </g>
+      {!sinTexto && <Texto fill={txt} />}
     </svg>
+  );
+}
+
+export function Texto({ fill }: { fill: string }) {
+  return (
+    <g style={{ fill }} fontFamily="'Josefin Sans', sans-serif" fontWeight="700">
+      {TEXTO.map((l) => <text key={l.t} x={l.x0} y={l.y} fontSize={l.fs} textLength={l.x1 - l.x0} lengthAdjust="spacingAndGlyphs">{l.t}</text>)}
+    </g>
   );
 }

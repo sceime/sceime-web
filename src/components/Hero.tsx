@@ -4,14 +4,16 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CARRERAS, SITE } from "@/lib/site";
-import Icono from "./Icono";
+import Mascota from "./Mascota";
+
+const HERRAMIENTA = { engranaje: "llave", rayo: "rayo", chip: "chip", rueda: "rueda" } as const;
 
 // Posición de cada tarjeta en el abanico: x, y en %, giro y profundidad para el parallax.
 const ABANICO = [
-  { x: 0, y: 2, r: -9, z: 2, d: 18 },
-  { x: 44, y: -6, r: 7, z: 1, d: 10 },
-  { x: 48, y: 42, r: -5, z: 4, d: 26 },
-  { x: 6, y: 50, r: 5, z: 3, d: 14 },
+  { x: 0, y: 2, r: -6, z: 2, d: 18 },
+  { x: 52, y: -2, r: 5, z: 1, d: 10 },
+  { x: 54, y: 51, r: -4, z: 4, d: 26 },
+  { x: 3, y: 54, r: 4, z: 3, d: 14 },
 ];
 
 /** Portada crema: título con palabra en cursiva y un abanico de tarjetas, una por carrera, que flotan y siguen al mouse. */
@@ -82,25 +84,24 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative h-[460px] md:h-[560px]" style={{ perspective: "1200px" }}>
+        <div className="relative mx-auto aspect-[1/1.2] w-full max-w-[540px]" style={{ perspective: "1200px" }}>
           {CARRERAS.map((c, i) => {
             const a = ABANICO[i];
             return (
-              <div key={c.sigla} className="carta absolute w-[58%] max-w-[270px]" style={{ left: `${a.x}%`, top: `${a.y}%`, zIndex: a.z }}>
+              <div key={c.sigla} className="carta absolute w-[45%]" style={{ left: `${a.x}%`, top: `${a.y}%`, zIndex: a.z }}>
                 <div className="carta-abre">
                   <div className="carta-flota">
                     <Link href="/nosotros" style={{ background: c.fondo, rotate: `${a.r}deg` }}
-                      className="group relative block aspect-[3/4] overflow-hidden rounded-[22px] p-6 text-white shadow-[0_30px_60px_-20px_rgba(24,24,27,.55)] transition-[rotate,translate,scale] duration-500 hover:z-10 hover:!rotate-0 hover:-translate-y-3 hover:scale-[1.04]">
+                      className="group relative block aspect-[3/4] overflow-hidden rounded-[22px] p-5 text-white shadow-[0_30px_60px_-20px_rgba(24,24,27,.55)] transition-[rotate,translate,scale] duration-500 hover:z-10 hover:!rotate-0 hover:-translate-y-3 hover:scale-[1.04]">
                       <div className="flex items-start justify-between font-mono text-[10px] tracking-[0.25em] text-white/70"><span>{c.modo.toUpperCase()}</span><span aria-hidden="true">↗</span></div>
-                      <p className="mt-10 font-display text-[1.7rem] leading-[1.1]">
+                      <p className="mt-5 font-display text-[clamp(1.05rem,2vw,1.45rem)] leading-[1.12]">
                         {c.frase[0]} <em className="italic underline decoration-2 underline-offset-4" style={{ color: c.color }}>{c.frase[1]}</em> {c.frase[2]}
                       </p>
-                      <Icono tipo={c.icono} color={c.color} className="absolute -bottom-6 -right-6 h-40 w-40 opacity-40 transition-opacity duration-500 group-hover:opacity-80" />
-                      <div className="absolute bottom-5 left-6 flex items-end gap-3">
-                        <span className="font-display text-5xl italic leading-none">{String(i + 1).padStart(2, "0")}</span>
-                        <span className="mb-1 font-mono text-[10px] tracking-[0.25em] text-white/70">{c.sigla}</span>
+                      <Mascota herramienta={HERRAMIENTA[c.icono]} color={c.color} idx={i} className="absolute -bottom-1 right-1 h-[58%] w-auto transition-transform duration-500 group-hover:-translate-y-2 group-hover:scale-105" />
+                      <div className="absolute bottom-5 left-6">
+                        <span className="font-mono text-[10px] tracking-[0.25em] text-white/80">{c.sigla}</span>
+                        <span className="mt-1.5 block h-[2px] w-8" style={{ background: c.color }} />
                       </div>
-                      <span className="absolute bottom-4 left-6 h-[2px] w-10" style={{ background: c.color }} />
                     </Link>
                   </div>
                 </div>

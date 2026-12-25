@@ -2,11 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { LOGO_PARTS, LOGO_VIEWBOX } from "@/lib/logo-paths";
-import { EngranajeCompleto, EJE } from "./Logo";
-
-const P = LOGO_PARTS;
-const ARCS = ["arc-g3", "arc-b3", "arc-g2", "arc-b2", "arc-g1", "arc-b1"] as const;
+import { ONDAS, VB as LOGO_VIEWBOX, CUARTO } from "@/lib/logo-limpio";
+import { EngranajeCompleto, Circuitos, Texto, EJE } from "./Logo";
 
 type Nota = { x: number; y: number; k: string; t: string };
 const PASOS: { color: string; kicker: string; titulo: [string, string, string]; nombre: string; texto: string; notas: Nota[] }[] = [
@@ -93,26 +90,19 @@ export default function PiezasLogo() {
 
           {/* Escenario del logo: cada pieza en su propia capa */}
           <div className="relative mx-auto w-full max-w-[560px]" style={{ aspectRatio: "675 / 590" }}>
-            {ARCS.map((k) => (
-              <svg key={k} viewBox={LOGO_VIEWBOX} className="capa l-arc" aria-hidden="true"><path d={P[k].d} fill={P[k].fill} fillRule="evenodd" /></svg>
+            {ONDAS.map((o) => (
+              <svg key={o.id} viewBox={LOGO_VIEWBOX} className="capa l-arc" aria-hidden="true"><path d={o.d} fill={o.fill} stroke={o.fill} strokeWidth="4" strokeLinejoin="round" /></svg>
             ))}
+            <svg viewBox={LOGO_VIEWBOX} className="capa l-circ" aria-hidden="true"><Circuitos color="#3291C4" brillo id="piezas" /></svg>
             <svg viewBox={LOGO_VIEWBOX} className="capa l-gear" aria-hidden="true">
-              <defs><clipPath id="piezas-cuarto"><rect x={EJE.x - 1} y="0" width="400" height={EJE.y + 1} /></clipPath></defs>
+              <defs><clipPath id="piezas-cuarto"><rect x={CUARTO.x} y={CUARTO.y} width={CUARTO.w} height={CUARTO.h} /></clipPath></defs>
               <g clipPath="url(#piezas-cuarto)">
                 <g style={{ transformBox: "view-box", transformOrigin: `${EJE.x}px ${EJE.y}px`, animation: `giro ${paso === 0 ? 6 : 40}s linear infinite` }}>
                   <EngranajeCompleto fill="var(--color-tinta)" />
                 </g>
               </g>
             </svg>
-            <svg viewBox={LOGO_VIEWBOX} className="capa l-circ" aria-hidden="true">
-              <path d={P.circuits.d} fill="#3291C4" fillRule="evenodd" />
-            </svg>
-            {/* Brillo que recorre los circuitos */}
-            <svg viewBox={LOGO_VIEWBOX} className={`capa pointer-events-none transition-opacity duration-500 ${paso === 1 || paso === 3 ? "opacity-100" : "opacity-0"}`} aria-hidden="true"
-              style={{ maskImage: "linear-gradient(110deg, transparent 40%, #000 50%, transparent 60%)", WebkitMaskImage: "linear-gradient(110deg, transparent 40%, #000 50%, transparent 60%)", maskSize: "250% 100%", WebkitMaskSize: "250% 100%", animation: "brillo 2.2s linear infinite" }}>
-              <path d={P.circuits.d} fill="#CFEAF7" fillRule="evenodd" />
-            </svg>
-            <svg viewBox={LOGO_VIEWBOX} className="capa l-text opacity-0" aria-hidden="true"><path d={P.text.d} style={{ fill: "var(--color-tinta)" }} fillRule="evenodd" /></svg>
+            <svg viewBox={LOGO_VIEWBOX} className="capa l-text opacity-0" aria-hidden="true"><Texto fill="var(--color-tinta)" /></svg>
 
             {/* Notas */}
             {PASOS.map((s, i) => s.notas.map((n, j) => (

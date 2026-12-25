@@ -1,20 +1,20 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { LOGO_PARTS, LOGO_VIEWBOX } from "@/lib/logo-paths";
+import { ONDAS, VB, EJE } from "@/lib/logo-limpio";
+import { EngranajeCompleto, Circuitos, Texto } from "./Logo";
 
-// Arcos de adentro hacia afuera, como una onda que se expande.
-const ARCS = ["arc-g3", "arc-b3", "arc-g2", "arc-b2", "arc-g1", "arc-b1"] as const;
-const P = LOGO_PARTS;
+// Cuadrantes del engranaje: [x, y, w, h] del recorte. El de arriba a la derecha es el que se queda.
+const CUARTOS = [
+  { cls: "ig", r: [EJE.x, 0, 400, EJE.y] },
+  { cls: "igl igl1", r: [EJE.x - 2, EJE.y - 2, 400, 400] },
+  { cls: "igl igl2", r: [-100, EJE.y - 2, EJE.x + 102, 400] },
+  { cls: "igl igl3", r: [-100, 0, EJE.x + 102, EJE.y + 2] },
+];
 
 /** Capa SVG independiente: cada pieza se mueve en su propia capa de GPU, sin repintar las demás. */
-function Capa({ k, cls, giro = 0 }: { k: keyof typeof P; cls: string; giro?: number }) {
-  const extra = giro ? { stroke: P[k].fill, strokeWidth: 9, strokeLinejoin: "round" as const, transform: `rotate(${giro} 342 414)` } : {};
-  return (
-    <svg viewBox={LOGO_VIEWBOX} className={`intro-capa ${cls}`} aria-hidden="true">
-      <path d={P[k].d} fill={P[k].fill} fillRule="evenodd" {...extra} />
-    </svg>
-  );
+function Capa({ cls, children }: { cls: string; children: React.ReactNode }) {
+  return <svg viewBox={VB} className={`intro-capa ${cls}`} aria-hidden="true">{children}</svg>;
 }
 
 /**
@@ -98,13 +98,15 @@ export default function Intro() {
     <div ref={raiz} className="intro grid place-items-center" aria-hidden="true">
       <div className="destello pointer-events-none absolute inset-0 bg-white opacity-0" />
       <div ref={caja} className="relative w-[min(78vw,520px)]" style={{ aspectRatio: "675 / 590" }}>
-        {ARCS.map((k) => <Capa key={k} k={k} cls="ia" />)}
-        <Capa k="gear" cls="igl igl1" giro={90} />
-        <Capa k="gear" cls="igl igl2" giro={180} />
-        <Capa k="gear" cls="igl igl3" giro={270} />
-        <Capa k="gear" cls="ig" />
-        <Capa k="circuits" cls="ic" />
-        <Capa k="text" cls="it" />
+        {ONDAS.map((o) => <Capa key={o.id} cls="ia"><path d={o.d} fill={o.fill} stroke={o.fill} strokeWidth="4" strokeLinejoin="round" /></Capa>)}
+        <Capa cls="ic"><Circuitos color="#0F1629" brillo id="intro" /></Capa>
+        {CUARTOS.map((q, i) => (
+          <Capa key={i} cls={q.cls}>
+            <defs><clipPath id={`intro-q${i}`}><rect x={q.r[0]} y={q.r[1]} width={q.r[2]} height={q.r[3]} /></clipPath></defs>
+            <g clipPath={`url(#intro-q${i})`}><EngranajeCompleto fill="#0F1629" /></g>
+          </Capa>
+        ))}
+        <Capa cls="it"><Texto fill="#050505" /></Capa>
         <span className="corte corte-v absolute w-[3px] origin-top rounded-full bg-white shadow-[0_0_24px_6px_rgba(255,255,255,.9)]" style={{ left: "50.5%", top: "18%", height: "104%" }} />
         <span className="corte corte-h absolute h-[3px] origin-right rounded-full bg-white shadow-[0_0_24px_6px_rgba(255,255,255,.9)]" style={{ top: "70%", left: "4%", width: "94%" }} />
       </div>
