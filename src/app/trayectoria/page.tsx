@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PageHead from "@/components/PageHead";
 import Counters from "@/components/Counters";
-import { HITOS } from "@/lib/site";
+import { HITOS, foto } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Trayectoria 2025–2026", description: "Competencias, ferias, cursos y logros de la SCEIME en 2025 y 2026." };
 
@@ -20,6 +20,7 @@ export default function Trayectoria() {
             {h.sello && <p className="mt-2 inline-block rounded bg-celeste px-2 py-0.5 font-display text-xs font-bold text-noche">{h.sello}</p>}
             <p className="mt-1 text-xs text-gris">{h.lugar}</p>
             <p className="mt-2 text-sm text-gris">{h.texto}</p>
+            {h.foto && <img src={foto(h.foto)} alt={h.titulo} loading="lazy" className="mt-4 h-48 w-full rounded-xl object-cover" />}
           </li>
         ))}
       </ol>

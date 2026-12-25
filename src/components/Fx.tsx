@@ -34,6 +34,10 @@ export default function Fx() {
         gsap.from(el, { y: 60, opacity: 0, clipPath: "inset(0 0 100% 0)", duration: 1, ease: "power4.out", scrollTrigger: { trigger: el, start: "top 88%" } });
       });
       titulos();
+      document.querySelectorAll<HTMLElement>(".foto-revela").forEach((el) => {
+        gsap.fromTo(el, { clipPath: "inset(10% 20% 10% 20% round 48px)" }, { clipPath: "inset(0% 0% 0% 0% round 24px)", ease: "none", scrollTrigger: { trigger: el, start: "top 90%", end: "center center", scrub: true } });
+        const img = el.querySelector("img"); if (img) gsap.fromTo(img, { scale: 1.25, yPercent: -6 }, { scale: 1, yPercent: 6, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
+      });
       document.querySelectorAll<HTMLElement>(".reveal").forEach((el) => gsap.fromTo(el, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 90%" } }));
     } else {
       document.querySelectorAll<HTMLElement>(".reveal").forEach((el) => { el.style.opacity = "1"; el.style.transform = "none"; });

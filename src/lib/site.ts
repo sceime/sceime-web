@@ -57,23 +57,23 @@ export const DESTACADOS = [
   { sello: "AMBASSADOR", titulo: "HR FEST 2026", texto: "Nombramiento oficial como Student Branch Ambassador de la conferencia internacional de robótica humanoide.", tono: "acero" },
 ];
 
-export type Hito = { fecha: string; eje: string; titulo: string; lugar: string; texto: string; sello?: string };
+export type Hito = { fecha: string; eje: string; titulo: string; lugar: string; texto: string; sello?: string; foto?: string };
 export const HITOS: Hito[] = [
-  { fecha: "May 2025", eje: "Comunidad", titulo: "Encuentro de Sociedades Científicas", lugar: "Parque de Pura Pura, La Paz", texto: "45 participantes de sociedades científicas y ramas IEEE de la UMSA." },
-  { fecha: "May 2025", eje: "Competencias", titulo: "Global Hackathon Bolivia y Robopalooza 2025", lugar: "La Paz", texto: "Reto «Isotopes for Society» y un robot de telepresencia operado de forma remota desde La Paz." },
-  { fecha: "Jun 2025", eje: "Divulgación", titulo: "Feria de Ciencias La Paz", lugar: "Centro Boliviano Americano", texto: "Stand con los proyectos de la gestión." },
-  { fecha: "Sep 2025", eje: "Formación", titulo: "Curso de soldadura para socios", lugar: "Taller del IIME", texto: "Formación práctica con equipo de protección y supervisión técnica." },
-  { fecha: "Oct 2025", eje: "Competencias", titulo: "Rally Latinoamericano de Innovación 2025", lugar: "Sede UMSA", texto: "Equipo «Los Espectrales», junto a SOCEIQAAP.", sello: "2.º LUGAR" },
-  { fecha: "Oct 2025", eje: "Divulgación", titulo: "FEXIING", lugar: "Plaza del Bicentenario", texto: "Feria coorganizada con IEEE Student Branch UMSA, SCEIE y SOCEIQAAP." },
-  { fecha: "Nov 2025", eje: "Divulgación", titulo: "ExpoUMSA 2025", lugar: "Hotel Real Plaza, La Paz", texto: "Stand IIME–SCEIME con prototipos, entre ellos un robot que fue a Egipto." },
-  { fecha: "Mar 2026", eje: "Competencias", titulo: "Infomatrix Sudamérica – Bolivia 2026", lugar: "Universidad Católica Boliviana", texto: "Tres proyectos presentados en el XX Concurso Iberoamericano.", sello: "1 ORO · 2 BRONCES" },
-  { fecha: "2026", eje: "Formación", titulo: "Curso de robótica para niños", lugar: "IIME", texto: "Electrónica, programación y construcción de robots para niñas y niños." },
-  { fecha: "Ago 2026", eje: "Competencias", titulo: "BARC 2026", lugar: "La Paz y Sucre", texto: "Bolivian Aerospace Rocketry Challenge: diseñar, construir y lanzar un cohete propio." },
-  { fecha: "Ago 2026", eje: "Comunidad", titulo: "Bienvenida a nuevos miembros", lugar: "IIME", texto: "Presentación de la directiva, nuevos proyectos y lanzamiento de cohetes de agua." },
-  { fecha: "Sep 2026", eje: "Competencias", titulo: "Latin American Space Challenge", lugar: "Iacanga, São Paulo, Brasil", texto: "Con Gravity Space y el cohete Project ARK.", sello: "TOP 10" },
+  { fecha: "May 2025", eje: "Comunidad", titulo: "Encuentro de Sociedades Científicas", lugar: "Parque de Pura Pura, La Paz", texto: "45 participantes de sociedades científicas y ramas IEEE de la UMSA.", foto: "encuentro sociedades 2025" },
+  { fecha: "May 2025", eje: "Competencias", titulo: "Global Hackathon Bolivia y Robopalooza 2025", lugar: "La Paz", texto: "Reto «Isotopes for Society» y un robot de telepresencia operado de forma remota desde La Paz.", foto: "global hackathon 2025" },
+  { fecha: "Jun 2025", eje: "Divulgación", titulo: "Feria de Ciencias La Paz", lugar: "Centro Boliviano Americano", texto: "Stand con los proyectos de la gestión.", foto: "feria de ciencias 2025" },
+  { fecha: "Sep 2025", eje: "Formación", titulo: "Curso de soldadura para socios", lugar: "Taller del IIME", texto: "Formación práctica con equipo de protección y supervisión técnica.", foto: "curso soldadura 1" },
+  { fecha: "Oct 2025", eje: "Competencias", titulo: "Rally Latinoamericano de Innovación 2025", lugar: "Sede UMSA", texto: "Equipo «Los Espectrales», junto a SOCEIQAAP.", sello: "2.º LUGAR", foto: "rally 2025 equipo" },
+  { fecha: "Oct 2025", eje: "Divulgación", titulo: "FEXIING", lugar: "Plaza del Bicentenario", texto: "Feria coorganizada con IEEE Student Branch UMSA, SCEIE y SOCEIQAAP.", foto: "fexiing 2025" },
+  { fecha: "Nov 2025", eje: "Divulgación", titulo: "ExpoUMSA 2025", lugar: "Hotel Real Plaza, La Paz", texto: "Stand IIME–SCEIME con prototipos, entre ellos un robot que fue a Egipto.", foto: "expoumsa 2025 stand" },
+  { fecha: "Mar 2026", eje: "Competencias", titulo: "Infomatrix Sudamérica – Bolivia 2026", lugar: "Universidad Católica Boliviana", texto: "Tres proyectos presentados en el XX Concurso Iberoamericano.", sello: "1 ORO · 2 BRONCES", foto: "infomatrix 2026 premios" },
+  { fecha: "2026", eje: "Formación", titulo: "Curso de robótica para niños", lugar: "IIME", texto: "Electrónica, programación y construcción de robots para niñas y niños.", foto: "robotica para ninos" },
+  { fecha: "Ago 2026", eje: "Competencias", titulo: "BARC 2026", lugar: "La Paz y Sucre", texto: "Bolivian Aerospace Rocketry Challenge: diseñar, construir y lanzar un cohete propio.", foto: "barc 2026" },
+  { fecha: "Ago 2026", eje: "Comunidad", titulo: "Bienvenida a nuevos miembros", lugar: "IIME", texto: "Presentación de la directiva, nuevos proyectos y lanzamiento de cohetes de agua.", foto: "bienvenida nuevos miembros" },
+  { fecha: "Sep 2026", eje: "Competencias", titulo: "Latin American Space Challenge", lugar: "Iacanga, São Paulo, Brasil", texto: "Con Gravity Space y el cohete Project ARK.", sello: "TOP 10", foto: "lasc brasil 2026" },
   { fecha: "Oct 2026", eje: "Competencias", titulo: "Rally Latinoamericano de Innovación 2026", lugar: "Sede UMSA", texto: "Equipo Altiplano 360: bioplástico PHA a partir de aceite de cocina usado.", sello: "GANADORES" },
   { fecha: "Oct 2026", eje: "Formación", titulo: "MecaFest 2026 · Ciencia & Robótica", lugar: "Virtual", texto: "Cuatro seminarios con expositores de Bolivia y Colombia, junto a Nova Forge y con respaldo de IEEE." },
-  { fecha: "2026", eje: "Internacional", titulo: "HR FEST 2026", lugar: "Conferencia internacional", texto: "La SCEIME, Student Branch Ambassador.", sello: "AMBASSADOR" },
+  { fecha: "2026", eje: "Internacional", titulo: "HR FEST 2026", lugar: "Conferencia internacional", texto: "La SCEIME, Student Branch Ambassador.", sello: "AMBASSADOR", foto: "hr fest equipo 1" },
 ];
 
 export const INVESTIGACIONES = [
@@ -93,6 +93,23 @@ export const SEMINARIOS = [
   { dia: "28 OCT", titulo: "Procesamiento de imágenes y visión artificial aplicada a sistemas robóticos", ponente: "Ing. Diana Karolina Costas Saavedra · UMSA" },
   { dia: "29 OCT", titulo: "Visión artificial aplicada a la robótica y gemelos digitales", ponente: "Ing. Daniel Robayo Rodríguez · P. U. Javeriana, Colombia" },
   { dia: "30 OCT", titulo: "Mecanismo de un robot esférico tipo BB-8", ponente: "Ing. José Robayo · P. U. Javeriana, Colombia" },
+];
+
+// Fotos reales de la memoria 2025–2026 (carpeta public/fotos). El nombre es el del archivo, sin ".webp".
+export const foto = (nombre: string) => `/fotos/${encodeURIComponent(nombre)}.webp`;
+export const GALERIA = [
+  { f: "grupo sceime", alt: "Miembros de la SCEIME reunidos al aire libre" },
+  { f: "curso soldadura 2", alt: "Socios practicando soldadura en el taller del IIME" },
+  { f: "rally 2025 premiacion", alt: "Premiación del Rally Latinoamericano de Innovación 2025" },
+  { f: "infomatrix 2026 stand", alt: "Stand de proyectos en Infomatrix 2026" },
+  { f: "convivencia 2025", alt: "Convivencia de sociedades científicas 2025" },
+  { f: "telepresencia ieee", alt: "Equipo operando un robot de telepresencia" },
+  { f: "barc 2026", alt: "Equipo en el Bolivian Aerospace Rocketry Challenge 2026" },
+  { f: "expoumsa 2025 equipo", alt: "Equipo de la SCEIME en ExpoUMSA 2025" },
+  { f: "robotica para ninos", alt: "Taller de robótica para niños" },
+  { f: "hr fest equipo 2", alt: "Equipo de la SCEIME en HR FEST 2026" },
+  { f: "convivencia 2026", alt: "Convivencia de sociedades científicas 2026" },
+  { f: "lasc brasil 2026", alt: "Delegación boliviana en el Latin American Space Challenge" },
 ];
 
 export const ALIADOS = ["IIME UMSA", "IEEE Student Branch UMSA", "IEEE ComSoc UMSA", "SOCEIQAAP", "SCEIE", "Nova Forge", "Gravity Space", "HR FEST"];

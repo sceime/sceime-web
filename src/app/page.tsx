@@ -7,7 +7,8 @@ import Timeline from "@/components/Timeline";
 import RocketScroll from "@/components/RocketScroll";
 import Marquee from "@/components/Marquee";
 import CircuitField from "@/components/CircuitField";
-import { SITE, CARRERAS, DESTACADOS, INVESTIGACIONES, AUTORES_INFOMATRIX, SEMINARIOS } from "@/lib/site";
+import Galeria from "@/components/Galeria";
+import { SITE, CARRERAS, DESTACADOS, INVESTIGACIONES, AUTORES_INFOMATRIX, SEMINARIOS, foto } from "@/lib/site";
 
 const TONO: Record<string, string> = { celeste: "from-celeste/30", acero: "from-acero/40", petroleo: "from-petroleo/60" };
 
@@ -33,6 +34,9 @@ export default function Inicio() {
         <div className="grid gap-10 md:grid-cols-[1fr_1.3fr]">
           <h2 className="titulo-scroll text-4xl font-bold leading-tight md:text-5xl">Fundada el {SITE.fundacion}</h2>
           <p className="reveal text-lg text-gris">La SCEIME tiene su sede en el Instituto de Investigaciones Mecánicas y Electromecánicas (IIME), en el Campus de Cota Cota. Reúne a estudiantes que, con el acompañamiento de docentes asesores, impulsan la investigación, la formación práctica y la divulgación científica.</p>
+        </div>
+        <div className="foto-revela mt-12 overflow-hidden rounded-3xl">
+          <img src={foto("grupo sceime")} alt="Miembros de la SCEIME" className="h-[60vh] w-full object-cover object-center" />
         </div>
         <div className="mt-14"><Counters /></div>
       </section>
@@ -79,6 +83,8 @@ export default function Inicio() {
           <p className="reveal mt-6 text-sm text-gris">Autores: {AUTORES_INFOMATRIX}.</p>
         </div>
       </section>
+
+      <Galeria />
 
       <RocketScroll />
 

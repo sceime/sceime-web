@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { HITOS } from "@/lib/site";
+import { HITOS, foto } from "@/lib/site";
 import { gearPath } from "@/lib/gear";
 
 /** Línea de tiempo horizontal: al bajar, las tarjetas avanzan y el engranaje gira. */
@@ -38,7 +38,12 @@ export default function Timeline() {
       <div className="mx-auto mb-6 hidden h-0.5 w-full max-w-6xl px-4 md:block"><div className="tl-barra h-full scale-x-0 bg-celeste" /></div>
       <div ref={track} className="flex gap-5 overflow-x-auto px-4 pb-4 md:overflow-visible md:pl-[max(1rem,calc((100vw-72rem)/2+1rem))]">
         {HITOS.map((h, i) => (
-          <article key={i} className="group relative w-[78vw] max-w-[340px] shrink-0 rounded-2xl border border-borde bg-noche p-6 transition-colors hover:border-celeste md:w-[340px]">
+          <article key={i} className="group relative w-[78vw] max-w-[340px] shrink-0 overflow-hidden rounded-2xl border border-borde bg-noche p-6 transition-colors hover:border-celeste md:w-[340px]">
+            {h.foto && (
+              <div className="-mx-6 -mt-6 mb-5 h-40 overflow-hidden">
+                <img src={foto(h.foto)} alt={h.titulo} loading="lazy" className="h-full w-full object-cover opacity-80 transition duration-700 group-hover:scale-110 group-hover:opacity-100" />
+              </div>
+            )}
             <div className="flex items-center justify-between">
               <span className="font-display text-sm font-semibold text-celeste">{h.fecha}</span>
               <span className="rounded-full border border-borde px-2.5 py-0.5 text-[11px] text-gris">{h.eje}</span>
