@@ -10,7 +10,7 @@ import Marquee from "@/components/Marquee";
 import CircuitField from "@/components/CircuitField";
 import Galeria from "@/components/Galeria";
 import Foto from "@/components/Foto";
-import { SITE, DESTACADOS, INVESTIGACIONES, AUTORES_INFOMATRIX, SEMINARIOS } from "@/lib/site";
+import { SITE, DESTACADOS, INVESTIGACIONES, AUTORES_INFOMATRIX, SEMINARIOS, CARRERAS, CARRERA_MADRE } from "@/lib/site";
 
 const COLOR_LOGRO = ["#E8C178", "#E84848", "#8AA0F0", "#5FD3B0"];
 
@@ -114,16 +114,45 @@ export default function Inicio() {
 
       <Marquee />
 
+      {/* La carrera a la que pertenecemos */}
+      <section className="mx-auto max-w-6xl px-4 py-24">
+        <div className="relative overflow-hidden rounded-[28px] border border-borde bg-panel p-8 md:p-12">
+          <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(50,145,196,.25),transparent_70%)]" />
+          <div className="relative grid gap-10 md:grid-cols-[1.1fr_1fr] md:items-center">
+            <div>
+              <p className="kicker text-celeste">Nuestra casa</p>
+              <h2 className="titulo-scroll mt-3 text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[1.04]">Somos parte de <em className="acento text-celeste">{CARRERA_MADRE.nombre}</em>.</h2>
+              <p className="reveal mt-5 max-w-lg text-gris">{CARRERA_MADRE.texto}</p>
+              <div className="reveal mt-8 flex flex-wrap gap-8">
+                {CARRERA_MADRE.cifras.map((c) => (
+                  <div key={c.t}><p className="font-display text-5xl">{c.n}</p><p className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-gris">{c.t}</p></div>
+                ))}
+              </div>
+              <a href={CARRERA_MADRE.web} target="_blank" rel="noopener noreferrer" className="magnet mt-9 inline-flex items-center gap-2 rounded-full bg-celeste px-6 py-3 font-semibold text-white">Visitar la página de la carrera <span aria-hidden="true">↗</span></a>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              {CARRERAS.map((c, i) => (
+                <div key={c.sigla} className="reveal group rounded-2xl border border-borde bg-noche/40 p-5 transition-transform duration-500 hover:-translate-y-1.5" style={{ transitionDelay: `${i * 40}ms` }}>
+                  <img src={`/carreras/${c.letra}.webp`} alt="" width={60} height={68} className="h-16 w-auto transition-transform duration-500 group-hover:rotate-[-6deg] group-hover:scale-110" />
+                  <p className="mt-4 font-mono text-[10px] tracking-[0.2em]" style={{ color: c.color }}>{c.sigla}</p>
+                  <p className="mt-1 text-sm leading-snug">{c.nombre}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Únete */}
       <section className="relative overflow-hidden py-32 text-center">
         <div className="estrellas pointer-events-none absolute inset-0 opacity-60" />
-        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[70vh] w-[90vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(232,72,72,.22),rgba(138,160,240,.12)_55%,transparent)]" />
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[70vh] w-[90vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(50,145,196,.28),rgba(138,160,240,.12)_55%,transparent)]" />
         <div className="relative mx-auto max-w-3xl px-4">
-          <p className="kicker text-coral">Empezar</p>
-          <h2 className="titulo-scroll mt-4 text-[clamp(2.6rem,6vw,5rem)] leading-[1.02]">Tu próximo proyecto <em className="acento text-coral">empieza aquí</em>.</h2>
+          <p className="kicker text-celeste">Empezar</p>
+          <h2 className="titulo-scroll mt-4 text-[clamp(2.6rem,6vw,5rem)] leading-[1.02]">Tu próximo proyecto <em className="acento text-celeste">empieza aquí</em>.</h2>
           <p className="reveal mx-auto mt-5 max-w-lg text-lg text-gris">Máquinas, competencias, cursos con certificado y un equipo que construye contigo.</p>
           <div className="reveal mt-10 flex flex-wrap justify-center gap-3">
-            <Link href="/unete" className="magnet inline-flex items-center gap-2 rounded-full bg-coral px-8 py-4 font-semibold text-white shadow-[0_12px_36px_-12px_rgba(232,72,72,.9)]">Quiero unirme <span aria-hidden="true">↗</span></Link>
+            <Link href="/unete" className="magnet inline-flex items-center gap-2 rounded-full bg-celeste px-8 py-4 font-semibold text-white shadow-[0_12px_36px_-12px_rgba(50,145,196,.9)]">Quiero unirme <span aria-hidden="true">↗</span></Link>
             <Link href="/cursos" className="magnet inline-flex items-center gap-2 rounded-full border border-borde px-8 py-4 font-semibold hover:border-tinta">Ver cursos</Link>
           </div>
           <p className="mt-10 font-mono text-[10px] uppercase tracking-[0.25em] text-gris">{SITE.sede}</p>

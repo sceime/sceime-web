@@ -17,7 +17,7 @@ export default function Trayectoria() {
             <span className={`absolute left-[20px] top-2 h-4 w-4 rotate-45 border-2 border-celeste bg-noche md:top-2 ${i % 2 ? "md:-left-2" : "md:left-auto md:-right-2"}`} aria-hidden="true" />
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-coral">{h.fecha} · {h.eje}</p>
             <h2 className="mt-1 text-xl">{h.titulo}</h2>
-            {h.sello && <p className="mt-2 inline-block rounded-full bg-coral px-3 py-1 font-mono text-[10px] tracking-[0.2em] text-white">{h.sello}</p>}
+            {h.sello && <p className="mt-2 inline-block rounded-full bg-celeste px-3 py-1 font-mono text-[10px] tracking-[0.2em] text-white">{h.sello}</p>}
             <p className="mt-1 text-xs text-gris">{h.lugar}</p>
             <p className="mt-2 text-sm text-gris">{h.texto}</p>
             {h.foto && <img src={foto(h.foto)} alt={h.titulo} loading="lazy" className="mt-4 h-48 w-full rounded-xl object-cover" />}

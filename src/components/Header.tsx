@@ -6,7 +6,7 @@ import { NAV } from "@/lib/site";
 import Logo from "./Logo";
 import Tema from "./Tema";
 
-/** Menú: claro sobre la portada crema, oscuro sobre el resto. El logo gira con el scroll. */
+/** Menú: claro sobre la portada celeste, oscuro sobre el resto. El logo gira con el scroll. */
 export default function Header() {
   const path = usePathname();
   const [abierto, setAbierto] = useState(false);
@@ -52,7 +52,7 @@ export default function Header() {
           ))}
         </nav>
         <div className="ml-auto lg:ml-2"><Tema claro={claro || temaClaro} /></div>
-        <Link href="/unete" className="magnet inline-flex items-center gap-2 rounded-full bg-coral px-4 py-2 text-sm font-semibold text-white shadow-[0_6px_20px_-6px_rgba(232,72,72,.7)]">
+        <Link href="/unete" className="magnet inline-flex items-center gap-2 rounded-full bg-celeste px-4 py-2 text-sm font-semibold text-white shadow-[0_6px_20px_-6px_rgba(50,145,196,.7)]">
           <span className="h-1.5 w-1.5 rounded-full bg-white" />Únete
         </Link>
         <button className={`rounded-full border p-2.5 lg:hidden ${claro ? "border-carbon/20" : "border-white/20"}`} onClick={() => setAbierto(!abierto)} aria-label="Abrir menú" aria-expanded={abierto}>

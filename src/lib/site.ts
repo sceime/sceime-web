@@ -3,6 +3,8 @@
 // Lo marcado con `ejemplo: true` es contenido de muestra: reemplázalo por el real antes de difundir la página.
 // Fuente de los datos reales: "Memoria de actividades 2025–2026" (Canva de la SCEIME).
 
+export const WEB_CARRERA_URL = "https://ingenieriamecanica.umsa.bo";
+
 export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://sceime.netlify.app",
   sigla: "SCEIME",
@@ -17,6 +19,14 @@ export const SITE = {
   redes: [{ nombre: "TikTok", url: "https://www.tiktok.com/@sociedad_cientifica_mec", usuario: "@sociedad_cientifica_mec" }],
 };
 
+// Carrera a la que pertenece la SCEIME (datos de su página oficial)
+export const CARRERA_MADRE = {
+  nombre: "Ingeniería Mecánica y Electromecánica",
+  web: WEB_CARRERA_URL,
+  cifras: [{ n: "3K+", t: "estudiantes" }, { n: "4", t: "carreras" }, { n: "100+", t: "docentes" }],
+  texto: "La SCEIME nace dentro de la carrera de Ingeniería Mecánica y Electromecánica de la UMSA, que hoy forma ingenieros mecánicos, electromecánicos, mecatrónicos y automotrices en el Campus de Cota Cota, con laboratorios, talleres y vinculación con la industria.",
+};
+
 export const NAV = [
   { href: "/", label: "Inicio" },
   { href: "/trayectoria", label: "Trayectoria" },
@@ -28,10 +38,10 @@ export const NAV = [
 ];
 
 export const CARRERAS = [
-  { sigla: "MEC", nombre: "Ingeniería Mecánica", frase: ["Diseña y", "fabrica", "piezas reales"], modo: "Diseño · Manufactura", color: "#E84848", fondo: "#2B3A2F", icono: "engranaje" },
-  { sigla: "ELM", nombre: "Ingeniería Electromecánica", frase: ["Mueve el mundo con", "energía", ""], modo: "Motores · Potencia", color: "#E8C178", fondo: "#C82830", icono: "rayo" },
-  { sigla: "MTR", nombre: "Ingeniería Mecatrónica", frase: ["Programa", "robots", "que piensan"], modo: "Control · Robótica", color: "#8AA0F0", fondo: "#18181B", icono: "chip" },
-  { sigla: "ATZ", nombre: "Ingeniería Automotriz", frase: ["Lleva la", "ingeniería", "sobre ruedas"], modo: "Vehículos · Motores", color: "#5FD3B0", fondo: "#6B4F3A", icono: "rueda" },
+  { sigla: "MEC", nombre: "Ingeniería Mecánica", frase: ["Diseña y", "fabrica", "piezas reales"], modo: "Diseño · Manufactura", color: "#2B8FD0", fondo: "#2B3A2F", icono: "engranaje", letra: "mecanica" },
+  { sigla: "ELM", nombre: "Ingeniería Electromecánica", frase: ["Mueve el mundo con", "energía", ""], modo: "Motores · Potencia", color: "#F2A91E", fondo: "#C82830", icono: "rayo", letra: "electromecanica" },
+  { sigla: "MTR", nombre: "Ingeniería Mecatrónica", frase: ["Programa", "robots", "que piensan"], modo: "Control · Robótica", color: "#D2452B", fondo: "#18181B", icono: "chip", letra: "mecatronica" },
+  { sigla: "ATZ", nombre: "Ingeniería Automotriz", frase: ["Lleva la", "ingeniería", "sobre ruedas"], modo: "Vehículos · Motores", color: "#6CB33F", fondo: "#6B4F3A", icono: "rueda", letra: "automotriz" },
 ] as const;
 
 export const PILARES = [
@@ -122,8 +132,11 @@ export const PRODUCTOS: Producto[] = [
   { id: "filamento", nombre: "Filamento PLA por metro", precio: 0, detalle: "Para tus impresiones en el laboratorio.", form: "", ejemplo: true },
 ];
 
-export type Comunicado = { id: string; fecha: string; titulo: string; texto: string; ejemplo?: boolean };
+export type Comunicado = { id: string; fecha: string; titulo: string; texto: string; ejemplo?: boolean; enlace?: string; imagen?: string };
+const WEB_CARRERA = WEB_CARRERA_URL;
 export const COMUNICADOS: Comunicado[] = [
+  { id: "hrfest-reconocimiento", fecha: "3 de diciembre de 2026", titulo: "Reconocimiento internacional por la contribución a HR FEST 2026", texto: "La SCEIME UMSA recibió un certificado de reconocimiento de la conferencia internacional HR FEST 2026.", enlace: `${WEB_CARRERA}/index.php/2026/12/03/sceime-umsa-recibe-reconocimiento-internacional-por-su-contribucion-a-hrfest-2026/`, imagen: `${WEB_CARRERA}/wp-content/uploads/2026/12/WhatsApp-Image-2026-11-25-at-10.34.31-PM.jpeg` },
+  { id: "cumbre-clima", fecha: "19 de noviembre de 2026", titulo: "La SCEIME en la Cumbre Municipal de Jóvenes Líderes por el Clima", texto: "Miembros de la sociedad participaron en la cumbre organizada en La Paz.", enlace: `${WEB_CARRERA}/index.php/2026/11/19/la-sociedad-cientifica-sceime-participa-en-la-cumbre-municipal-de-jovenes-lideres-por-el-clima/`, imagen: `${WEB_CARRERA}/wp-content/uploads/2026/11/grupo.webp` },
   { id: "hr-fest-2026", fecha: "2026", titulo: "La SCEIME, Student Branch Ambassador de HR FEST 2026", texto: "Nombramiento oficial que integra a la sociedad a la red internacional de robótica humanoide, innovación y liderazgo científico." },
   { id: "mecafest-2026", fecha: "Octubre 2026", titulo: "MecaFest 2026 · Ciencia & Robótica", texto: "Ciclo de cuatro seminarios virtuales del 27 al 30 de octubre, con expositores de Bolivia y Colombia y certificado de carga horaria." },
   { id: "rally-2026", fecha: "Octubre 2026", titulo: "Ganadores del Rally Latinoamericano de Innovación 2026", texto: "Equipo Altiplano 360, con la SOCEIQAAP: segundo año consecutivo en el podio." },

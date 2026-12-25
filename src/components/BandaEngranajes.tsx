@@ -24,7 +24,7 @@ function armar(): G[] {
 }
 const GS = armar();
 
-/** Transición de la portada crema al fondo oscuro, con engranajes que giran engranados al bajar. */
+/** Transición de la portada celeste al resto de la página, con engranajes que giran engranados al bajar. */
 export default function BandaEngranajes() {
   const refs = useRef<(SVGGElement | null)[]>([]);
   useEffect(() => {
@@ -41,7 +41,7 @@ export default function BandaEngranajes() {
     return () => removeEventListener("scroll", upd);
   }, []);
   return (
-    <section className="relative h-[70vh] overflow-hidden bg-gradient-to-b from-crema via-[#B8C3F0] to-noche" aria-hidden="true">
+    <section className="relative h-[70vh] overflow-hidden bg-gradient-to-b from-[#A9D8F2] via-[#8EC6EE] to-noche" aria-hidden="true">
       <div className="solo-oscuro pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-b from-transparent via-[#1B3A8C]/80 to-noche" />
       <svg viewBox="-200 -170 560 340" className="absolute -left-[8vw] top-1/2 h-[90%] -translate-y-1/2 opacity-90">
         {GS.map((g, i) => (

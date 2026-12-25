@@ -5,15 +5,15 @@
   --color-noche: #080D20;      /* fondo oscuro */
   --color-panel: #0F1733;      /* tarjetas */
   --color-borde: #1F2A4D;
-  --color-tinta: #F5F1E8;      /* texto sobre oscuro */
+  --color-tinta: #EEF6FC;      /* texto sobre oscuro */
   --color-gris: #A1A6B8;       /* texto secundario */
-  --color-crema: #F5F1E8;      /* fondo claro */
-  --color-carbon: #18181B;     /* texto sobre claro */
+  --color-crema: #E4F3FC;      /* fondo claro celeste, temática 2027 */
+  --color-carbon: #0B1426;     /* texto sobre claro */
   --color-petroleo: #0E4656;
   --color-acero: #105F7D;
   --color-celeste: #3291C4;
   --color-cielo: #CFEAF7;      /* fondo de la intro */
-  --color-coral: #E84848;      /* MEC */
+  --color-coral: #E84848;      /* acento de llamada */
   --color-oro: #E8C178;        /* ELM */
   --color-lavanda: #8AA0F0;    /* MTR */
   --color-menta: #5FD3B0;      /* ATZ */
@@ -25,15 +25,22 @@
 
 /* Modo claro: se invierten los tonos base; los acentos de color se mantienen */
 html[data-tema="claro"] {
-  --color-noche: #F5F1E8;
+  --color-noche: #EAF6FD;
   --color-panel: #FFFFFF;
-  --color-borde: #E2DCCD;
-  --color-tinta: #18181B;
-  --color-gris: #5E6475;
+  --color-borde: #CFE4F2;
+  --color-tinta: #0B1426;
+  --color-gris: #4A5B70;
+  /* acentos más oscuros para que se lean sobre celeste */
+  --color-oro: #A86F0A;
+  --color-menta: #1C8463;
+  --color-lavanda: #3F55C4;
+  --color-celeste: #1F78AE;
+  --color-coral: #C9302C;
   color-scheme: light;
 }
 html { color-scheme: dark; }
 html[data-tema="claro"] .estrellas { background-image: none; }
+html[data-tema="claro"] body { background: radial-gradient(120% 80% at 50% 0%, #F6FBFE, #EAF6FD 45%, #D6ECF9); background-attachment: fixed; }
 html[data-tema="claro"] .solo-oscuro { display: none; }
 html:not([data-tema="claro"]) .solo-claro { display: none; }
 

@@ -5,10 +5,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CARRERAS, SITE } from "@/lib/site";
 import Mascota from "./Mascota";
-import Icono from "./Icono";
 import { gearPath } from "@/lib/gear";
 
-/** Portada crema: título con palabra en cursiva y la mascota de la SCEIME, que mira al mouse, salta al tocarla y tiene a las cuatro carreras girando a su alrededor. */
+/** Portada celeste (temática 2027): título con palabra en cursiva y la mascota de la SCEIME, que mira al mouse, salta al tocarla y tiene a las cuatro carreras girando a su alrededor. */
 export default function Hero() {
   const raiz = useRef<HTMLElement>(null);
 
@@ -62,25 +61,25 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="hero" ref={raiz} className="relative overflow-hidden bg-crema text-carbon">
+    <section id="hero" ref={raiz} className="relative overflow-hidden bg-[radial-gradient(90%_90%_at_55%_45%,#F6FBFE,#DDF0FB_55%,#A9D8F2)] text-carbon">
       {/* Manchas de color de fondo */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="h-blob absolute -left-[10%] top-[10%] h-[55vh] w-[55vh]"><div className="blob h-full w-full rounded-full bg-[radial-gradient(circle,rgba(232,72,72,.28),transparent_65%)]" /></div>
-        <div className="h-blob absolute right-[-5%] top-[-10%] h-[70vh] w-[70vh]"><div className="blob h-full w-full rounded-full bg-[radial-gradient(circle,rgba(138,160,240,.38),transparent_65%)]" style={{ animationDelay: "-6s" }} /></div>
-        <div className="h-blob absolute bottom-[-20%] left-[35%] h-[60vh] w-[60vh]"><div className="blob h-full w-full rounded-full bg-[radial-gradient(circle,rgba(232,193,120,.35),transparent_65%)]" style={{ animationDelay: "-12s" }} /></div>
+        <div className="h-blob absolute -left-[10%] top-[10%] h-[55vh] w-[55vh]"><div className="blob h-full w-full rounded-full bg-[radial-gradient(circle,rgba(255,255,255,.9),transparent_65%)]" /></div>
+        <div className="h-blob absolute right-[-5%] top-[-10%] h-[70vh] w-[70vh]"><div className="blob h-full w-full rounded-full bg-[radial-gradient(circle,rgba(122,196,236,.55),transparent_65%)]" style={{ animationDelay: "-6s" }} /></div>
+        <div className="h-blob absolute bottom-[-20%] left-[35%] h-[60vh] w-[60vh]"><div className="blob h-full w-full rounded-full bg-[radial-gradient(circle,rgba(50,145,196,.30),transparent_65%)]" style={{ animationDelay: "-12s" }} /></div>
       </div>
 
       <div className="relative mx-auto grid min-h-[calc(100svh-4rem)] max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-[1fr_1fr]">
         <div className="h-texto relative z-10">
-          <p className="h-fade kicker text-coral">{SITE.sigla} · UMSA · desde 2013</p>
+          <p className="h-fade kicker text-celeste">{SITE.sigla} · UMSA · desde 2013</p>
           <h1 className="mt-6 text-[clamp(3rem,7.4vw,6.2rem)] leading-[0.95]">
             <span className="h-linea block overflow-hidden pb-[0.08em]"><span className="block">Ingeniería</span></span>
-            <span className="h-linea block overflow-hidden pb-[0.12em]"><span className="block">que <em className="relative italic text-coral">se construye<span className="h-subraya absolute -bottom-[0.04em] left-0 h-[3px] w-full bg-coral" /></em></span></span>
+            <span className="h-linea block overflow-hidden pb-[0.12em]"><span className="block">que <em className="relative italic text-acero">se construye<span className="h-subraya absolute -bottom-[0.04em] left-0 h-[3px] w-full bg-celeste" /></em></span></span>
             <span className="h-linea block overflow-hidden pb-[0.08em]"><span className="block">en equipo.</span></span>
           </h1>
           <p className="h-fade mt-7 max-w-md text-lg text-carbon/70">{SITE.descripcion}</p>
           <div className="h-fade mt-9 flex flex-wrap gap-3">
-            <Link href="/unete" className="magnet inline-flex items-center gap-2 rounded-full bg-coral px-7 py-3.5 font-semibold text-white shadow-[0_10px_30px_-10px_rgba(232,72,72,.8)]">Hazte socio <span aria-hidden="true">↗</span></Link>
+            <Link href="/unete" className="magnet inline-flex items-center gap-2 rounded-full bg-celeste px-7 py-3.5 font-semibold text-white shadow-[0_10px_30px_-10px_rgba(50,145,196,.8)]">Hazte socio <span aria-hidden="true">↗</span></Link>
             <Link href="/trayectoria" className="magnet inline-flex items-center gap-2 rounded-full border border-carbon/20 px-7 py-3.5 font-semibold hover:bg-carbon hover:text-crema">Nuestra trayectoria</Link>
           </div>
           <div className="h-fade mt-12 flex gap-6 font-mono text-xs tracking-widest text-carbon/50">
@@ -106,10 +105,10 @@ export default function Hero() {
               return (
                 <div key={c.sigla} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${50 + Math.cos(a) * 46}%`, top: `${50 + Math.sin(a) * 46}%` }}>
                   <div className="[animation:giro_36s_linear_infinite_reverse]"><div className="h-insignia">
-                    <Link href="/nosotros" className="group relative flex h-[72px] w-[72px] flex-col items-center justify-center rounded-full border bg-white/80 shadow-[0_12px_30px_-12px_rgba(24,24,27,.4)] transition-transform duration-300 hover:scale-125"
+                    <Link href="/nosotros" className="group relative flex h-[84px] w-[84px] flex-col items-center justify-center rounded-full border-2 bg-white shadow-[0_12px_30px_-12px_rgba(24,24,27,.4)] transition-transform duration-300 hover:scale-125"
                       style={{ borderColor: c.color }} aria-label={c.nombre}>
-                      <Icono tipo={c.icono} color={c.color} grosor={7} className="h-8 w-8" />
-                      <span className="mt-0.5 font-mono text-[10px] font-medium tracking-[0.15em]" style={{ color: c.color === "#E8C178" ? "#B8862F" : c.color }}>{c.sigla}</span>
+                      <img src={`/carreras/${c.letra}.webp`} alt="" width={44} height={50} className="h-11 w-auto" />
+                      <span className="mt-0.5 font-mono text-[9px] font-semibold tracking-[0.15em] text-carbon">{c.sigla}</span>
                       <span className="pointer-events-none absolute top-full mt-2 whitespace-nowrap rounded-full bg-carbon px-3 py-1 text-xs text-crema opacity-0 transition-opacity group-hover:opacity-100">{c.nombre}</span>
                     </Link>
                   </div></div>
