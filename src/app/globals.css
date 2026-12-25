@@ -62,9 +62,6 @@ html.lenis, html.lenis body { height: auto; }
 /* Halo del cursor */
 .cursor-halo { position: fixed; left: 0; top: 0; width: 320px; height: 320px; margin: -160px 0 0 -160px; border-radius: 50%; pointer-events: none; z-index: 1; background: radial-gradient(circle, rgba(50, 145, 198, .12), transparent 65%); mix-blend-mode: screen; }
 
-/* Llama del cohete */
-.llama { transform-origin: 50% 0; animation: llama .12s ease-in-out infinite alternate; }
-@keyframes llama { from { transform: scaleY(.85) scaleX(.95); } to { transform: scaleY(1.15) scaleX(1.05); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

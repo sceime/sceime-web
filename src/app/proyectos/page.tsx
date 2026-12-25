@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import PageHead from "@/components/PageHead";
 import Tilt from "@/components/Tilt";
-import RocketScroll from "@/components/RocketScroll";
 import { INVESTIGACIONES, AUTORES_INFOMATRIX, SEMINARIOS, foto } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Proyectos", description: "Investigación aplicada, cohetería experimental y seminarios de la SCEIME." };
+export const metadata: Metadata = { title: "Proyectos", description: "Investigación aplicada, competencias y seminarios de la SCEIME." };
 
 export default function Proyectos() {
   return (
@@ -25,11 +24,13 @@ export default function Proyectos() {
         <img src={foto("infomatrix 2026 premios")} alt="Miembros premiados en Infomatrix 2026" loading="lazy" className="h-72 w-full rounded-2xl object-cover" />
         <img src={foto("infomatrix 2026 stand")} alt="Proyectos en el stand de Infomatrix 2026" loading="lazy" className="h-72 w-full rounded-2xl object-cover" />
       </div>
-      <div className="mt-16"><RocketScroll /></div>
-      <div className="mx-auto grid max-w-6xl gap-4 px-4 md:grid-cols-2">
-        <figure><img src={foto("barc 2026")} alt="Equipo en BARC 2026" loading="lazy" className="h-72 w-full rounded-2xl object-cover" /><figcaption className="mt-2 text-sm text-gris">BARC 2026.</figcaption></figure>
-        <figure><img src={foto("lasc brasil 2026")} alt="Delegación boliviana en LASC Brasil 2026" loading="lazy" className="h-72 w-full rounded-2xl object-cover object-top" /><figcaption className="mt-2 text-sm text-gris">LASC Brasil 2026, con Gravity Space.</figcaption></figure>
-      </div>
+      <section className="mx-auto max-w-6xl px-4 pt-16">
+        <h2 className="titulo-scroll text-3xl font-bold">Competencias</h2>
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <figure className="reveal"><img src={foto("barc 2026")} alt="Equipo en BARC 2026" loading="lazy" className="h-72 w-full rounded-2xl object-cover" /><figcaption className="mt-3"><span className="font-semibold">BARC 2026</span><span className="block text-sm text-gris">Bolivian Aerospace Rocketry Challenge, con sedes en La Paz y Sucre (15 y 16 de agosto de 2026).</span></figcaption></figure>
+          <figure className="reveal"><img src={foto("hr fest equipo 2")} alt="Equipo de la SCEIME en HR FEST 2026" loading="lazy" className="h-72 w-full rounded-2xl object-cover" /><figcaption className="mt-3"><span className="font-semibold">HR FEST 2026</span><span className="block text-sm text-gris">La SCEIME, Student Branch Ambassador de la conferencia internacional de robótica humanoide.</span></figcaption></figure>
+        </div>
+      </section>
       <section className="mx-auto max-w-6xl px-4 py-16">
         <h2 className="titulo-scroll text-3xl font-bold">MecaFest 2026 · Seminarios</h2>
         <ul className="mt-6 divide-y divide-borde border-y border-borde">

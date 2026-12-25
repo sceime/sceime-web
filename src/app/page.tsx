@@ -4,7 +4,6 @@ import Counters from "@/components/Counters";
 import PilaresGear from "@/components/PilaresGear";
 import Tilt from "@/components/Tilt";
 import Timeline from "@/components/Timeline";
-import RocketScroll from "@/components/RocketScroll";
 import Marquee from "@/components/Marquee";
 import CircuitField from "@/components/CircuitField";
 import Galeria from "@/components/Galeria";
@@ -47,7 +46,7 @@ export default function Inicio() {
       {/* Logros destacados */}
       <section className="mx-auto max-w-6xl px-4 py-20">
         <h2 className="titulo-scroll text-4xl font-bold md:text-5xl">Logros que nos mueven</h2>
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
           {DESTACADOS.map((d) => (
             <Tilt key={d.titulo} className="reveal">
               <div className={`h-full border border-borde bg-gradient-to-br ${TONO[d.tono]} to-panel p-8`}>
@@ -85,8 +84,6 @@ export default function Inicio() {
       </section>
 
       <Galeria />
-
-      <RocketScroll />
 
       {/* MecaFest */}
       <section className="mx-auto max-w-6xl px-4 py-24">
