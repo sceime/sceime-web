@@ -8,9 +8,9 @@ import {
 const fmtHora = (t?: number) => (t ? new Date(t).toLocaleTimeString("es-BO", { hour: "2-digit", minute: "2-digit" }) : "—");
 const fmtFecha = (s: string) => new Date(s + "T12:00:00").toLocaleDateString("es-BO", { day: "numeric", month: "short", year: "numeric" });
 const bs = (n: number) => (n === 0 ? "Gratis" : `Bs ${n}`);
-const COLOR_CARRERA = { MEC: "#2B8FD0", ELM: "#F2A91E", MTR: "#D2452B", ATZ: "#6CB33F" } as const;
+const COLOR_CARRERA = { MEC: "#2B8FD0", ELM: "#F2A91E", MTR: "#D2452B", ATZ: "#6CB33F", "—": "#757575" } as const;
 
-/** Simulador del panel interno. TODO es de PRUEBA: datos inventados que viven solo en este navegador. */
+/** Panel interno con la directiva oficial 2027. Hasta conectar Supabase, los registros viven solo en este navegador. */
 export default function Simulador() {
   const [d, setD] = useState<Datos | null>(null);
   const [yo, setYo] = useState<Miembro | null>(null);
@@ -20,7 +20,7 @@ export default function Simulador() {
   useEffect(() => { setD(cargar()); }, []);
   useEffect(() => { if (d) guardar(d); }, [d]);
 
-  if (!d) return <div className="py-40 text-center text-gris">Cargando simulador…</div>;
+  if (!d) return <div className="py-40 text-center text-gris">Cargando panel…</div>;
 
   // Cambios con registro de actividad
   const cambiar = (f: (x: Datos) => Datos, que?: string) => {
@@ -40,7 +40,7 @@ export default function Simulador() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 pb-24">
-      <BannerPrueba onReiniciar={() => { if (confirmar()) { setD(datosIniciales()); setAviso("Datos de prueba reiniciados"); } }} />
+      <BannerPrueba onReiniciar={() => { if (confirmar()) { setD(datosIniciales()); setAviso("Panel reiniciado"); } }} />
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[240px_1fr]">
         {/* Menú lateral */}
@@ -94,7 +94,7 @@ export default function Simulador() {
   );
 }
 
-function confirmar() { return window.confirm("¿Volver a los datos de prueba originales? Se borra lo que cambiaste."); }
+function confirmar() { return window.confirm("¿Volver al estado inicial (solo la directiva oficial)? Se borra lo que registraste en este navegador."); }
 
 type Cambiar = (f: (x: Datos) => Datos, que?: string) => void;
 
@@ -102,9 +102,9 @@ type Cambiar = (f: (x: Datos) => Datos, que?: string) => void;
 function BannerPrueba({ onReiniciar }: { onReiniciar?: () => void }) {
   return (
     <div className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border-2 border-dashed border-[#F2A91E] bg-[#F2A91E]/10 px-5 py-3">
-      <span className="rounded-full bg-[#F2A91E] px-3 py-1 font-mono text-xs font-bold tracking-[0.2em] text-carbon">PRUEBA</span>
-      <p className="flex-1 text-sm"><b>Simulador:</b> los nombres, cursos, pagos y datos son inventados. Nada se guarda en un servidor; solo en este navegador.</p>
-      {onReiniciar && <button onClick={onReiniciar} className="rounded-full border border-borde bg-panel px-4 py-1.5 text-sm hover:border-tinta">Reiniciar datos</button>}
+      <span className="rounded-full bg-[#F2A91E] px-3 py-1 font-mono text-xs font-bold tracking-[0.2em] text-carbon">SIN SERVIDOR AÚN</span>
+      <p className="flex-1 text-sm"><b>Directiva oficial 2027</b> según el acta del 11/12/2026. Lo que registres se guarda solo en este navegador hasta conectar la base de datos; el ingreso con Google todavía es de muestra.</p>
+      {onReiniciar && <button onClick={onReiniciar} className="rounded-full border border-borde bg-panel px-4 py-1.5 text-sm hover:border-tinta">Reiniciar</button>}
     </div>
   );
 }
@@ -132,11 +132,11 @@ function Ingreso({ miembros, onEntrar }: { miembros: Miembro[]; onEntrar: (m: Mi
       <div className="mt-8 rounded-[28px] border border-borde bg-panel p-8 text-center shadow-xl">
         <p className="kicker text-celeste">Panel interno · SCEIME</p>
         <h1 className="mt-4 text-4xl">Iniciar <em className="acento text-celeste">sesión</em></h1>
-        <p className="mx-auto mt-3 max-w-sm text-sm text-gris">En la versión real entrarás con tu cuenta de Google y verás solo lo de tu cargo. Aquí eliges una cuenta inventada para probar.</p>
+        <p className="mx-auto mt-3 max-w-sm text-sm text-gris">Cuando conectemos la base de datos entrarás con tu propia cuenta de Google. Por ahora elige tu nombre de la directiva.</p>
         {paso === "inicio" ? (
           <button onClick={() => setPaso("cuentas")} className="mx-auto mt-8 flex items-center gap-3 rounded-full border border-borde bg-white px-6 py-3 font-semibold text-[#1f1f1f] shadow hover:shadow-lg">
             <svg viewBox="0 0 24 24" className="h-5 w-5"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.5Z" /><path fill="#34A853" d="M12 23.5c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.4 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3A11.5 11.5 0 0 0 12 23.5Z" /><path fill="#FBBC05" d="M5.6 14.2a6.9 6.9 0 0 1 0-4.4v-3H1.8a11.5 11.5 0 0 0 0 10.4l3.8-3Z" /><path fill="#EA4335" d="M12 5.1c1.7 0 3.2.6 4.4 1.7l3.3-3.3A11.5 11.5 0 0 0 1.8 6.8l3.8 3C6.5 7.1 9 5.1 12 5.1Z" /></svg>
-            Continuar con Google (simulado)
+            Continuar con Google (muestra)
           </button>
         ) : (
           <div className="mt-6 max-h-[420px] space-y-2 overflow-auto text-left">
@@ -150,7 +150,7 @@ function Ingreso({ miembros, onEntrar }: { miembros: Miembro[]; onEntrar: (m: Mi
           </div>
         )}
       </div>
-      <p className="mt-6 text-center text-xs text-gris">Sugerencia: entra primero como <b>Presidente</b>, dale un cargo a «Ana Poma» y luego entra como ella para ver qué cambia.</p>
+      <p className="mt-6 text-center text-xs text-gris">Entra como cualquier miembro de la directiva para ver qué módulos le corresponden a su cargo.</p>
     </div>
   );
 }
@@ -167,11 +167,11 @@ function Resumen({ d }: { d: Datos }) {
     { n: horasMes, t: "horas de voluntariado", c: "#F2A91E" },
     { n: pend.length, t: "pagos por revisar", c: "#1C8463" },
   ];
-  const porCarrera = (["MEC", "ELM", "MTR", "ATZ"] as const).map((k) => ({ k, n: d.miembros.filter((m) => m.carrera === k).length }));
+  const porCarrera = (["MEC", "ELM", "MTR", "ATZ", "—"] as const).map((k) => ({ k, n: d.miembros.filter((m) => m.carrera === k).length }));
   const max = Math.max(...porCarrera.map((x) => x.n), 1);
   return (
     <>
-      <Titulo t="Resumen" s="Cómo va la sociedad hoy (datos de prueba)." />
+      <Titulo t="Resumen" s="Cómo va la sociedad hoy." />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {tarjetas.map((x) => (
           <Caja key={x.t}><p className="font-display text-5xl">{x.n}</p><span className="mt-3 block h-[2px] w-8" style={{ background: x.c }} /><p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-gris">{x.t}</p></Caja>
@@ -183,7 +183,7 @@ function Resumen({ d }: { d: Datos }) {
           <div className="mt-4 space-y-3">
             {porCarrera.map((x) => (
               <div key={x.k} className="flex items-center gap-3">
-                <span className="w-10 font-mono text-xs" style={{ color: COLOR_CARRERA[x.k] }}>{x.k}</span>
+                <span className="w-14 font-mono text-xs" style={{ color: COLOR_CARRERA[x.k] }}>{x.k === "—" ? "sin dato" : x.k}</span>
                 <div className="h-3 flex-1 overflow-hidden rounded-full bg-noche"><div className="h-full rounded-full transition-all duration-700" style={{ width: `${(x.n / max) * 100}%`, background: COLOR_CARRERA[x.k] }} /></div>
                 <span className="w-6 text-right text-sm">{x.n}</span>
               </div>
@@ -194,6 +194,7 @@ function Resumen({ d }: { d: Datos }) {
         <Caja>
           <h3 className="text-xl">Actividad reciente</h3>
           <ul className="mt-3 max-h-64 space-y-2 overflow-auto text-sm">
+            {d.actividad.length === 0 && <li className="text-gris">Todavía no hay actividad registrada.</li>}
             {d.actividad.map((a, i) => (
               <li key={i} className="flex gap-3 border-b border-borde pb-2 last:border-0"><span className="font-mono text-xs text-gris">{fmtHora(a.t)}</span><span><b>{a.quien}</b> {a.que}</span></li>
             ))}
@@ -217,7 +218,7 @@ function Directiva({ d, yo, cambiar }: { d: Datos; yo: Miembro; cambiar: Cambiar
           <input className={input} placeholder="Nombre" value={f.nombre} onChange={(e) => setF({ ...f, nombre: e.target.value })} />
           <input className={input} placeholder="correo@gmail.com" value={f.correo} onChange={(e) => setF({ ...f, correo: e.target.value })} />
           <select className={input} value={f.carrera} onChange={(e) => setF({ ...f, carrera: e.target.value as Miembro["carrera"] })}>{["MEC", "ELM", "MTR", "ATZ"].map((c) => <option key={c}>{c}</option>)}</select>
-          <button className={boton} disabled={!f.nombre.trim()} onClick={() => { cambiar((x) => ({ ...x, miembros: [...x.miembros, { id: id(), nombre: f.nombre.trim() + " (prueba)", correo: f.correo || "sin correo", carrera: f.carrera, cargo: "Socio", desde: new Date().toISOString().slice(0, 10) }] }), `agregó a ${f.nombre} como socio`); setF({ nombre: "", correo: "", carrera: "MEC" }); }}>Agregar</button>
+          <button className={boton} disabled={!f.nombre.trim()} onClick={() => { cambiar((x) => ({ ...x, miembros: [...x.miembros, { id: id(), nombre: f.nombre.trim(), correo: f.correo || "sin correo", carrera: f.carrera, cargo: "Socio", desde: new Date().toISOString().slice(0, 10) }] }), `agregó a ${f.nombre} como socio`); setF({ nombre: "", correo: "", carrera: "MEC" }); }}>Agregar</button>
         </div>
       </Caja>
       <Caja className="overflow-x-auto p-0">
@@ -226,8 +227,18 @@ function Directiva({ d, yo, cambiar }: { d: Datos; yo: Miembro; cambiar: Cambiar
           <tbody>
             {d.miembros.map((m) => (
               <tr key={m.id} className="border-b border-borde last:border-0">
-                <td className="p-4"><p className="font-medium">{m.nombre}</p><p className="text-xs text-gris">{m.correo}</p></td>
-                <td><Chip t={m.carrera} c={COLOR_CARRERA[m.carrera]} /></td>
+                <td className="p-4"><p className="font-medium">{m.nombre}</p>
+                  {esPresi ? <input className="mt-1 w-full max-w-[220px] rounded-md border border-transparent bg-transparent px-1 text-xs text-gris hover:border-borde focus:border-celeste" defaultValue={m.correo === "por registrar" ? "" : m.correo} placeholder="correo de Google (por registrar)"
+                    onBlur={(e) => { const v = e.target.value.trim(); if (v && v !== m.correo) cambiar((x) => ({ ...x, miembros: x.miembros.map((y) => (y.id === m.id ? { ...y, correo: v } : y)) }), `registró el correo de ${m.nombre}`); }} />
+                  : <p className="text-xs text-gris">{m.correo}</p>}</td>
+                <td>
+                  {esPresi ? (
+                    <select className="rounded-lg border border-borde bg-noche px-2 py-1.5 text-xs" value={m.carrera}
+                      onChange={(e) => cambiar((x) => ({ ...x, miembros: x.miembros.map((y) => (y.id === m.id ? { ...y, carrera: e.target.value as Miembro["carrera"] } : y)) }), `actualizó la carrera de ${m.nombre}`)}>
+                      {["—", "MEC", "ELM", "MTR", "ATZ"].map((c) => <option key={c}>{c}</option>)}
+                    </select>
+                  ) : <Chip t={m.carrera} c={COLOR_CARRERA[m.carrera]} />}
+                </td>
                 <td>
                   {esPresi && m.id !== yo.id ? (
                     <select className="rounded-lg border border-borde bg-noche px-2 py-1.5" value={m.cargo}
@@ -245,7 +256,7 @@ function Directiva({ d, yo, cambiar }: { d: Datos; yo: Miembro; cambiar: Cambiar
           </tbody>
         </table>
       </Caja>
-      {esPresi && <p className="mt-4 text-sm text-gris">Traspaso de mando: en la versión real, al terminar la gestión le das el cargo de Presidente al siguiente desde aquí y tú quedas como respaldo técnico.</p>}
+      {esPresi && <p className="mt-4 text-sm text-gris">Anota el correo de Google de cada miembro: con ese correo podrá entrar cuando la base de datos esté conectada. Al terminar la gestión, desde aquí se traspasa el cargo de Presidente.</p>}
     </>
   );
 }
@@ -281,6 +292,7 @@ function Accesos({ d, cambiar }: { d: Datos; cambiar: Cambiar }) {
         <Caja>
           <h3 className="text-xl">Historial de hoy</h3>
           <ul className="mt-3 max-h-72 space-y-1 overflow-auto text-sm">
+            {d.accesos.filter((a) => a.salida).length === 0 && <li className="text-gris">Sin salidas registradas.</li>}
             {d.accesos.filter((a) => a.salida).map((a) => (
               <li key={a.id} className="flex justify-between border-b border-borde py-2 last:border-0"><span>{a.persona}<span className="block text-xs text-gris">{a.motivo}</span></span><span className="font-mono text-xs text-gris">{fmtHora(a.entrada)} → {fmtHora(a.salida)}</span></li>
             ))}
@@ -300,7 +312,7 @@ function Horas({ d, yo, cambiar }: { d: Datos; yo: Miembro; cambiar: Cambiar }) 
   const propio = yo.cargo === "Pasante" || yo.cargo === "Voluntario";
   return (
     <>
-      <Titulo t="Banco de horas" s={`Horas acumuladas de voluntarios y pasantes. Meta de prueba: ${META} horas para el certificado.`} />
+      <Titulo t="Banco de horas" s={`Horas acumuladas de voluntarios y pasantes. Meta: ${META} horas para el certificado (ajustable).`} />
       {propio && (
         <Caja className="mb-4">
           <h3 className="text-lg">Registrar mis horas</h3>
@@ -313,6 +325,7 @@ function Horas({ d, yo, cambiar }: { d: Datos; yo: Miembro; cambiar: Cambiar }) 
       )}
       <Caja>
         <div className="space-y-4">
+          {gente.length === 0 && <p className="text-sm text-gris">Aún no hay voluntarios ni pasantes. Agrégalos en «Directiva y cargos» con ese cargo.</p>}
           {gente.map((g) => {
             const h = total(g.nombre);
             return (
@@ -327,6 +340,7 @@ function Horas({ d, yo, cambiar }: { d: Datos; yo: Miembro; cambiar: Cambiar }) 
       <Caja className="mt-4">
         <h3 className="text-xl">Últimos turnos</h3>
         <ul className="mt-3 space-y-1 text-sm">
+          {d.turnos.length === 0 && <li className="text-gris">Sin turnos registrados.</li>}
           {[...d.turnos].reverse().slice(0, 8).map((t) => <li key={t.id} className="flex justify-between border-b border-borde py-2 last:border-0"><span>{t.persona}<span className="block text-xs text-gris">{t.tarea}</span></span><span className="font-mono text-xs text-gris">{fmtFecha(t.fecha)} · {t.horas} h</span></li>)}
         </ul>
       </Caja>
@@ -350,9 +364,10 @@ function Cursos({ d, cambiar }: { d: Datos; cambiar: Cambiar }) {
           <input type="date" className={input} value={f.fecha} onChange={(e) => setF({ ...f, fecha: e.target.value })} />
           <input type="number" className={input} title="Cupos" value={f.cupos} onChange={(e) => setF({ ...f, cupos: Number(e.target.value) })} />
           <input type="number" className={input} title="Precio Bs" value={f.precio} onChange={(e) => setF({ ...f, precio: Number(e.target.value) })} />
-          <button className={boton} disabled={!f.titulo.trim()} onClick={() => { cambiar((x) => ({ ...x, cursos: [{ ...f, id: id(), inscritos: 0, titulo: f.titulo + " (prueba)" }, ...x.cursos] }), `creó el ${f.tipo.toLowerCase()} «${f.titulo}»`); setF(vacio); }}>Crear</button>
+          <button className={boton} disabled={!f.titulo.trim()} onClick={() => { cambiar((x) => ({ ...x, cursos: [{ ...f, id: id(), inscritos: 0, titulo: f.titulo.trim() }, ...x.cursos] }), `creó el ${f.tipo.toLowerCase()} «${f.titulo}»`); setF(vacio); }}>Crear</button>
         </div>
       </Caja>
+      {d.cursos.length === 0 && <Vacio texto="Todavía no hay cursos ni seminarios. Crea el primero arriba." />}
       <div className="grid gap-4 md:grid-cols-2">
         {d.cursos.map((c) => {
           const lleno = c.inscritos >= c.cupos;
@@ -365,7 +380,7 @@ function Cursos({ d, cambiar }: { d: Datos; cambiar: Cambiar }) {
               <p className="mt-1 font-mono text-xs text-gris">{c.inscritos} / {c.cupos} inscritos</p>
               <div className="mt-4 flex flex-wrap gap-2 text-xs">
                 {c.estado === "Borrador" && <button className="rounded-full border border-borde px-3 py-1.5 hover:border-tinta" onClick={() => cambiar((x) => ({ ...x, cursos: x.cursos.map((y) => (y.id === c.id ? { ...y, estado: "Inscripciones abiertas" } : y)) }), `abrió inscripciones de «${c.titulo}»`)}>Abrir inscripciones</button>}
-                {c.estado === "Inscripciones abiertas" && !lleno && <button className="rounded-full border border-borde px-3 py-1.5 hover:border-tinta" onClick={() => cambiar((x) => ({ ...x, cursos: x.cursos.map((y) => (y.id === c.id ? { ...y, inscritos: y.inscritos + 1 } : y)) }), `simuló una inscripción en «${c.titulo}»`)}>+ Simular inscrito</button>}
+                {c.estado === "Inscripciones abiertas" && !lleno && <button className="rounded-full border border-borde px-3 py-1.5 hover:border-tinta" onClick={() => cambiar((x) => ({ ...x, cursos: x.cursos.map((y) => (y.id === c.id ? { ...y, inscritos: y.inscritos + 1 } : y)) }), `sumó un inscrito en «${c.titulo}»`)}>+ 1 inscrito</button>}
                 {c.estado === "Inscripciones abiertas" && <button className="rounded-full border border-borde px-3 py-1.5 hover:border-tinta" onClick={() => cambiar((x) => ({ ...x, cursos: x.cursos.map((y) => (y.id === c.id ? { ...y, estado: "Finalizado" } : y)) }), `finalizó «${c.titulo}»`)}>Finalizar</button>}
                 <button className="rounded-full px-3 py-1.5 text-gris hover:text-[#C9302C]" onClick={() => cambiar((x) => ({ ...x, cursos: x.cursos.filter((y) => y.id !== c.id) }), `eliminó «${c.titulo}»`)}>Eliminar</button>
               </div>
@@ -380,26 +395,35 @@ function Cursos({ d, cambiar }: { d: Datos; cambiar: Cambiar }) {
 /* ---------- Pagos ---------- */
 function Pagos({ d, cambiar }: { d: Datos; cambiar: Cambiar }) {
   const [filtro, setFiltro] = useState<"Pendiente" | "Aprobado" | "Rechazado" | "Todos">("Pendiente");
+  const [np, setNp] = useState({ persona: "", concepto: "", monto: 0 });
   const lista = d.pagos.filter((p) => filtro === "Todos" || p.estado === filtro);
   const total = d.pagos.filter((p) => p.estado === "Aprobado").reduce((s, p) => s + p.monto, 0);
   const col = { Pendiente: "#F2A91E", Aprobado: "#6CB33F", Rechazado: "#C9302C" } as const;
   return (
     <>
-      <Titulo t="Pagos" s="Llegan del formulario de Google con la foto del comprobante QR. Finanzas aprueba o rechaza.">
+      <Titulo t="Pagos" s="Finanzas registra los pagos del formulario de Google (comprobante QR) y los aprueba o rechaza.">
         <p className="rounded-full border border-borde bg-panel px-4 py-2 text-sm">Total aprobado: <b>Bs {total}</b></p>
       </Titulo>
       <div className="mb-4 flex flex-wrap gap-2">
         {(["Pendiente", "Aprobado", "Rechazado", "Todos"] as const).map((x) => (
           <button key={x} onClick={() => setFiltro(x)} className={`rounded-full px-4 py-1.5 text-sm ${filtro === x ? "bg-carbon text-white" : "border border-borde"}`}>{x} ({x === "Todos" ? d.pagos.length : d.pagos.filter((p) => p.estado === x).length})</button>
         ))}
-        <button className="ml-auto rounded-full border border-dashed border-borde px-4 py-1.5 text-sm text-gris hover:text-tinta" onClick={() => cambiar((x) => ({ ...x, pagos: [{ id: id(), persona: "Nuevo inscrito (prueba)", concepto: x.cursos[0]?.titulo ?? "Cuota", monto: 50, fecha: new Date().toISOString().slice(0, 10), estado: "Pendiente" }, ...x.pagos] }), "recibió un pago nuevo del formulario")}>+ Simular pago del formulario</button>
       </div>
+      <Caja className="mb-4">
+        <h3 className="text-lg">Registrar pago recibido</h3>
+        <div className="mt-3 grid gap-2 sm:grid-cols-[1fr_1fr_110px_auto]">
+          <input className={input} placeholder="Quién pagó" value={np.persona} onChange={(e) => setNp({ ...np, persona: e.target.value })} />
+          <input className={input} placeholder="Concepto (curso, cuota…)" value={np.concepto} onChange={(e) => setNp({ ...np, concepto: e.target.value })} />
+          <input type="number" min={0} className={input} placeholder="Bs" value={np.monto} onChange={(e) => setNp({ ...np, monto: Number(e.target.value) })} />
+          <button className={boton} disabled={!np.persona.trim() || !np.concepto.trim() || np.monto <= 0} onClick={() => { cambiar((x) => ({ ...x, pagos: [{ id: id(), persona: np.persona.trim(), concepto: np.concepto.trim(), monto: np.monto, fecha: new Date().toISOString().slice(0, 10), estado: "Pendiente" }, ...x.pagos] }), `registró un pago de ${np.persona}`); setNp({ persona: "", concepto: "", monto: 0 }); }}>Registrar</button>
+        </div>
+      </Caja>
       <Caja className="p-0">
         {lista.length === 0 ? <p className="p-8 text-center text-gris">No hay pagos aquí.</p> : (
           <ul>
             {lista.map((p) => (
               <li key={p.id} className="flex flex-wrap items-center gap-4 border-b border-borde p-4 last:border-0">
-                <div className="grid h-12 w-12 place-items-center rounded-lg bg-noche font-mono text-[9px] text-gris" title="Comprobante (simulado)">QR</div>
+                <div className="grid h-12 w-12 place-items-center rounded-lg bg-noche font-mono text-[9px] text-gris" title="Comprobante">QR</div>
                 <div className="min-w-0 flex-1"><p className="font-medium">{p.persona}</p><p className="text-xs text-gris">{p.concepto} · {fmtFecha(p.fecha)}</p></div>
                 <p className="font-display text-2xl">Bs {p.monto}</p>
                 {p.estado === "Pendiente" ? (
@@ -419,12 +443,22 @@ function Pagos({ d, cambiar }: { d: Datos; cambiar: Cambiar }) {
 
 /* ---------- Inventario y reservas ---------- */
 function Inventario({ d, cambiar, yo }: { d: Datos; cambiar: Cambiar; yo: Miembro }) {
+  const [ne, setNe] = useState({ nombre: "", tipo: "Impresión 3D" });
   const [res, setRes] = useState<{ eq: string; dia: string; hora: string }>({ eq: "", dia: new Date().toISOString().slice(0, 10), hora: "10:00" });
   const col = { Disponible: "#6CB33F", "En uso": "#F2A91E", Mantenimiento: "#C9302C" } as const;
   const sig = { Disponible: "En uso", "En uso": "Mantenimiento", Mantenimiento: "Disponible" } as const;
   return (
     <>
       <Titulo t="Inventario y reservas" s="Estado de equipos y espacios. Toca el estado para cambiarlo; reserva un horario." />
+      <Caja className="mb-4">
+        <h3 className="text-lg">Agregar equipo o espacio</h3>
+        <div className="mt-3 grid gap-2 sm:grid-cols-[1fr_180px_auto]">
+          <input className={input} placeholder="Nombre (ej. Impresora 3D Ender 3)" value={ne.nombre} onChange={(e) => setNe({ ...ne, nombre: e.target.value })} />
+          <select className={input} value={ne.tipo} onChange={(e) => setNe({ ...ne, tipo: e.target.value })}>{["Impresión 3D", "Electrónica", "Medición", "Herramienta", "Espacio"].map((x) => <option key={x}>{x}</option>)}</select>
+          <button className={boton} disabled={!ne.nombre.trim()} onClick={() => { cambiar((x) => ({ ...x, equipos: [...x.equipos, { id: id(), nombre: ne.nombre.trim(), tipo: ne.tipo, estado: "Disponible", reservas: [] }] }), `agregó ${ne.nombre} al inventario`); setNe({ ...ne, nombre: "" }); }}>Agregar</button>
+        </div>
+      </Caja>
+      {d.equipos.length === 0 && <Vacio texto="El inventario está vacío. Agrega el primer equipo arriba." />}
       <div className="grid gap-4 md:grid-cols-2">
         {d.equipos.map((e) => (
           <Caja key={e.id}>
@@ -455,13 +489,14 @@ function Comunicados({ d, cambiar }: { d: Datos; cambiar: Cambiar }) {
   const [f, setF] = useState({ titulo: "", texto: "" });
   return (
     <>
-      <Titulo t="Comunicados" s="Escribe un aviso y publícalo en la página (en el simulador no sale a la página real)." />
+      <Titulo t="Comunicados" s="Escribe un aviso y márcalo como publicado. (Saldrá en la página pública cuando conectemos la base de datos.)" />
       <Caja className="mb-4">
         <input className={input} placeholder="Título" value={f.titulo} onChange={(e) => setF({ ...f, titulo: e.target.value })} />
         <textarea className={`${input} mt-2 h-24`} placeholder="Texto del comunicado" value={f.texto} onChange={(e) => setF({ ...f, texto: e.target.value })} />
-        <button className={`${boton} mt-2`} disabled={!f.titulo.trim()} onClick={() => { cambiar((x) => ({ ...x, avisos: [{ id: id(), titulo: f.titulo + " (prueba)", texto: f.texto, fecha: new Date().toISOString().slice(0, 10), publicado: false }, ...x.avisos] }), `redactó «${f.titulo}»`); setF({ titulo: "", texto: "" }); }}>Guardar borrador</button>
+        <button className={`${boton} mt-2`} disabled={!f.titulo.trim()} onClick={() => { cambiar((x) => ({ ...x, avisos: [{ id: id(), titulo: f.titulo.trim(), texto: f.texto, fecha: new Date().toISOString().slice(0, 10), publicado: false }, ...x.avisos] }), `redactó «${f.titulo}»`); setF({ titulo: "", texto: "" }); }}>Guardar borrador</button>
       </Caja>
       <div className="space-y-3">
+        {d.avisos.length === 0 && <Vacio texto="Sin comunicados todavía." />}
         {d.avisos.map((a) => (
           <Caja key={a.id} className="flex flex-wrap items-start gap-4">
             <div className="min-w-0 flex-1"><p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gris">{fmtFecha(a.fecha)}</p><h3 className="mt-1 text-xl">{a.titulo}</h3><p className="mt-1 text-sm text-gris">{a.texto}</p></div>
@@ -486,14 +521,14 @@ function Actas({ d, cambiar }: { d: Datos; cambiar: Cambiar }) {
           <input type="number" className={input} title="Asistentes" value={f.asistentes} onChange={(e) => setF({ ...f, asistentes: Number(e.target.value) })} />
         </div>
         <textarea className={`${input} mt-2 h-20`} placeholder="Acuerdos" value={f.acuerdos} onChange={(e) => setF({ ...f, acuerdos: e.target.value })} />
-        <button className={`${boton} mt-2`} disabled={!f.tema.trim()} onClick={() => { cambiar((x) => ({ ...x, actas: [{ id: id(), fecha: new Date().toISOString().slice(0, 10), tema: f.tema + " (prueba)", asistentes: f.asistentes, acuerdos: f.acuerdos }, ...x.actas] }), `registró el acta «${f.tema}»`); setF({ tema: "", asistentes: 8, acuerdos: "" }); }}>Guardar acta</button>
+        <button className={`${boton} mt-2`} disabled={!f.tema.trim()} onClick={() => { cambiar((x) => ({ ...x, actas: [{ id: id(), fecha: new Date().toISOString().slice(0, 10), tema: f.tema.trim(), asistentes: f.asistentes, acuerdos: f.acuerdos }, ...x.actas] }), `registró el acta «${f.tema}»`); setF({ tema: "", asistentes: 8, acuerdos: "" }); }}>Guardar acta</button>
       </Caja>
       <ol className="relative space-y-4 border-l-2 border-borde pl-6">
         {d.actas.map((a, i) => (
           <li key={a.id} className="relative">
             <span className="absolute -left-[31px] top-1.5 grid h-4 w-4 place-items-center rounded-full border-2 border-[#A86F0A] bg-panel" />
             <Caja>
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gris">Acta n.º {d.actas.length - i} · {fmtFecha(a.fecha)} · {a.asistentes} asistentes</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gris">Acta n.º {d.actas.length - i} · {fmtFecha(a.fecha)}{a.asistentes ? ` · ${a.asistentes} asistentes` : ""}</p>
               <h3 className="mt-1 text-xl">{a.tema}</h3>
               <p className="mt-2 text-sm text-gris">{a.acuerdos || "Sin acuerdos registrados."}</p>
             </Caja>

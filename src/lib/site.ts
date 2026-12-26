@@ -142,14 +142,16 @@ export const COMUNICADOS: Comunicado[] = [
   { id: "rally-2026", fecha: "Octubre 2026", titulo: "Ganadores del Rally Latinoamericano de Innovación 2026", texto: "Equipo Altiplano 360, con la SOCEIQAAP: segundo año consecutivo en el podio." },
 ];
 
+// Mesa directiva 2027, según el Acta de Elección del 11 de diciembre de 2026 (Asamblea General, visto bueno del Director del IIME)
 export const DIRECTIVA = [
   { cargo: "Presidente", nombre: "Daniel Valle Julian" },
-  { cargo: "Vicepresidente", nombre: "" },
-  { cargo: "Secretario General", nombre: "" },
-  { cargo: "Secretario de Finanzas", nombre: "" },
-  { cargo: "Secretario de Actas", nombre: "" },
-  { cargo: "Vocal 1 · Equipos y espacio", nombre: "" },
-  { cargo: "Vocal 2 · Difusión y tienda", nombre: "" },
+  { cargo: "Vicepresidente", nombre: "José Fernando Carvajal Zambrana" },
+  { cargo: "Secretaria General", nombre: "Eva Luna Gutiérrez" },
+  { cargo: "Secretario de Finanzas", nombre: "Alex Tito Condori Calle" },
+  { cargo: "Secretario de Actas", nombre: "Brian Andrade" },
+  { cargo: "Vocal 1 · Equipos y espacio", nombre: "Isabel Gerónima Mujica Yujra" },
+  { cargo: "Vocal 2 · Difusión y tienda", nombre: "Fabricio Álvarez" },
 ];
+export const DIRECTIVA_FUENTE = "Acta de elección de la Mesa Directiva 2027 · 11 de diciembre de 2026";
 
 export const FORM_SOCIO = ""; // Google Form para hacerse socio
