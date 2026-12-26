@@ -1,59 +1,94 @@
 "use client";
-import { useEffect, useState } from "react";
-import {
-  CARGOS, MODULOS, PERMISOS, cargar, guardar, datosIniciales, id,
-  type Cargo, type Datos, type Modulo, type Miembro, type Curso,
-} from "@/lib/simulador";
+import { useCallback, useEffect, useState } from "react";
+import type { Session } from "@supabase/supabase-js";
+import { MODULOS, PERMISOS, type Datos, type Modulo, type Miembro, type Curso, type Cargo, CARGOS, id } from "@/lib/simulador";
+import { nube, traer, sincronizar, anotar, NUBE } from "@/lib/nube";
 
 const fmtHora = (t?: number) => (t ? new Date(t).toLocaleTimeString("es-BO", { hour: "2-digit", minute: "2-digit" }) : "—");
 const fmtFecha = (s: string) => new Date(s + "T12:00:00").toLocaleDateString("es-BO", { day: "numeric", month: "short", year: "numeric" });
 const bs = (n: number) => (n === 0 ? "Gratis" : `Bs ${n}`);
 const COLOR_CARRERA = { MEC: "#2B8FD0", ELM: "#F2A91E", MTR: "#D2452B", ATZ: "#6CB33F", "—": "#757575" } as const;
 
-/** Panel interno con la directiva oficial 2027. Hasta conectar Supabase, los registros viven solo en este navegador. */
+/** Panel de la directiva conectado a la base de datos. Cada uno entra con su correo y ve solo lo de su cargo. */
 export default function Simulador() {
+  const [sesion, setSesion] = useState<Session | null | undefined>(undefined);
   const [d, setD] = useState<Datos | null>(null);
-  const [yo, setYo] = useState<Miembro | null>(null);
+  const [usuarios, setUsuarios] = useState<Record<string, string>>({});
   const [mod, setMod] = useState<Modulo>("resumen");
-  const [aviso, setAviso] = useState("");
+  const [aviso, setAviso] = useState<{ t: string; error?: boolean } | null>(null);
+  const [recuperar, setRecuperar] = useState(false);
 
-  useEffect(() => { setD(cargar()); }, []);
-  useEffect(() => { if (d) guardar(d); }, [d]);
+  useEffect(() => {
+    const sb = nube();
+    sb.auth.getSession().then(({ data }) => setSesion(data.session));
+    const { data: sus } = sb.auth.onAuthStateChange((ev, s) => { setSesion(s); if (ev === "PASSWORD_RECOVERY") setRecuperar(true); });
+    return () => sus.subscription.unsubscribe();
+  }, []);
 
-  if (!d) return <div className="py-40 text-center text-gris">Cargando panel…</div>;
+  const recargar = useCallback(async () => {
+    const r = await traer();
+    setUsuarios(r.usuarios);
+    const { usuarios: sobra, ...datos } = r; void sobra;
+    setD(datos);
+  }, []);
 
-  // Cambios con registro de actividad
+  useEffect(() => { if (sesion) recargar(); else setD(null); }, [sesion, recargar]);
+  useEffect(() => {
+    const alVolver = () => { if (sesion && document.visibilityState === "visible") recargar(); };
+    document.addEventListener("visibilitychange", alVolver);
+    return () => document.removeEventListener("visibilitychange", alVolver);
+  }, [sesion, recargar]);
+
+  const mostrar = (t: string, error = false) => { setAviso({ t, error }); setTimeout(() => setAviso(null), error ? 5000 : 2600); };
+
+  if (sesion === undefined) return <div className="py-40 text-center text-gris">Conectando…</div>;
+  if (recuperar) return <NuevaClave onListo={() => { setRecuperar(false); mostrar("Contraseña actualizada"); }} />;
+  if (!sesion) return <Ingreso />;
+  if (!d) return <div className="py-40 text-center text-gris">Cargando datos…</div>;
+
+  const yoId = usuarios[sesion.user.id];
+  const yo = d.miembros.find((m) => m.id === yoId);
+  if (!yo) return (
+    <div className="mx-auto max-w-xl px-4 py-24 text-center">
+      <h1 className="text-4xl">Cuenta <em className="acento text-celeste">pendiente</em></h1>
+      <p className="mt-4 text-gris">Tu correo ({sesion.user.email}) todavía no está enlazado a un miembro. Si acabas de confirmarlo, recarga la página.</p>
+      <button onClick={() => nube().auth.signOut()} className="mt-6 rounded-full border border-borde px-5 py-2">Cerrar sesión</button>
+    </div>
+  );
+
+  // Aplica el cambio en pantalla y lo guarda en la base de datos; si falla, vuelve a lo guardado.
   const cambiar = (f: (x: Datos) => Datos, que?: string) => {
-    setD((prev) => {
-      const nuevo = f(structuredClone(prev!));
-      if (que && yo) nuevo.actividad = [{ t: Date.now(), quien: yo.nombre, que }, ...nuevo.actividad].slice(0, 40);
-      return nuevo;
+    const antes = d;
+    const despues = f(structuredClone(d));
+    setD(despues);
+    sincronizar(antes, despues).then(async (err) => {
+      if (err) { mostrar(err, true); await recargar(); return; }
+      if (que) { mostrar(que); anotar(yo.nombre, que); }
     });
-    if (que) { setAviso(que); setTimeout(() => setAviso(""), 2600); }
   };
 
-  if (!yo) return <Ingreso miembros={d.miembros} onEntrar={(m) => { setYo(m); setMod(PERMISOS[m.cargo][0] ?? "resumen"); }} />;
-
-  const actual = d.miembros.find((m) => m.id === yo.id) ?? yo;
-  const permitidos = PERMISOS[actual.cargo];
+  const permitidos = PERMISOS[yo.cargo];
   const visible = permitidos.includes(mod) ? mod : permitidos[0];
 
   return (
     <div className="mx-auto max-w-7xl px-4 pb-24">
-      <BannerPrueba onReiniciar={() => { if (confirmar()) { setD(datosIniciales()); setAviso("Panel reiniciado"); } }} />
+      <div className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-borde bg-panel px-5 py-3">
+        <span className="flex items-center gap-2 rounded-full bg-[#6CB33F]/15 px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.18em] text-[#2E7D32]"><span className="h-2 w-2 animate-pulse rounded-full bg-[#6CB33F]" />EN LÍNEA</span>
+        <p className="flex-1 text-sm">Panel de la directiva 2027 · los cambios se guardan en la base de datos de la SCEIME.</p>
+        <button onClick={() => { recargar(); mostrar("Datos actualizados"); }} className="rounded-full border border-borde px-4 py-1.5 text-sm hover:border-tinta">Actualizar</button>
+      </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[240px_1fr]">
-        {/* Menú lateral */}
         <aside className="h-max rounded-2xl border border-borde bg-panel p-4 lg:sticky lg:top-24">
           <div className="flex items-center gap-3 border-b border-borde pb-4">
-            <span className="grid h-11 w-11 place-items-center rounded-full font-display text-lg text-white" style={{ background: COLOR_CARRERA[actual.carrera] }}>{actual.nombre[0]}</span>
+            <span className="grid h-11 w-11 place-items-center rounded-full font-display text-lg text-white" style={{ background: COLOR_CARRERA[yo.carrera] }}>{yo.nombre[0]}</span>
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold">{actual.nombre}</p>
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-celeste">{actual.cargo}</p>
+              <p className="truncate text-sm font-semibold">{yo.nombre}</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-celeste">{yo.cargo}</p>
             </div>
           </div>
           {permitidos.length === 0 ? (
-            <p className="mt-4 text-sm text-gris">Tu cuenta es de <b>Socio</b>: todavía no tienes permisos. El presidente debe asignarte un cargo.</p>
+            <p className="mt-4 text-sm text-gris">Tu cuenta es de <b>Socio</b>: todavía no tienes permisos. El Presidente debe asignarte un cargo.</p>
           ) : (
             <nav className="mt-3 space-y-1">
               {MODULOS.filter((m) => permitidos.includes(m.id)).map((m) => (
@@ -65,49 +100,33 @@ export default function Simulador() {
             </nav>
           )}
           <div className="mt-4 border-t border-borde pt-4">
-            <label className="font-mono text-[10px] uppercase tracking-[0.18em] text-gris">Probar como otro miembro</label>
-            <select className="mt-2 w-full rounded-lg border border-borde bg-noche px-2 py-2 text-sm" value={actual.id}
-              onChange={(e) => { const m = d.miembros.find((x) => x.id === e.target.value)!; setYo(m); setMod(PERMISOS[m.cargo][0] ?? "resumen"); }}>
-              {d.miembros.map((m) => <option key={m.id} value={m.id}>{m.cargo} · {m.nombre}</option>)}
-            </select>
-            <button onClick={() => setYo(null)} className="mt-3 w-full rounded-lg border border-borde py-2 text-sm text-gris hover:text-tinta">Cerrar sesión</button>
+            <p className="truncate text-xs text-gris">{sesion.user.email}</p>
+            <button onClick={() => nube().auth.signOut()} className="mt-3 w-full rounded-lg border border-borde py-2 text-sm text-gris hover:text-tinta">Cerrar sesión</button>
           </div>
         </aside>
 
-        {/* Contenido */}
         <main className="min-w-0">
-          {permitidos.length === 0 && <Vacio texto="Sin módulos asignados. Entra como Presidente y dale un cargo a esta persona en «Directiva y cargos»." />}
+          {permitidos.length === 0 && <Vacio texto="Sin módulos asignados todavía." />}
           {visible === "resumen" && <Resumen d={d} />}
-          {visible === "directiva" && <Directiva d={d} yo={actual} cambiar={cambiar} />}
-          {visible === "accesos" && <Accesos d={d} cambiar={cambiar} />}
-          {visible === "horas" && <Horas d={d} yo={actual} cambiar={cambiar} />}
+          {visible === "directiva" && <Directiva d={d} yo={yo} cambiar={cambiar} />}
+          {visible === "accesos" && <Accesos d={d} cambiar={cambiar} yo={yo} />}
+          {visible === "horas" && <Horas d={d} yo={yo} cambiar={cambiar} />}
           {visible === "cursos" && <Cursos d={d} cambiar={cambiar} />}
           {visible === "pagos" && <Pagos d={d} cambiar={cambiar} />}
-          {visible === "inventario" && <Inventario d={d} cambiar={cambiar} yo={actual} />}
+          {visible === "inventario" && <Inventario d={d} cambiar={cambiar} yo={yo} />}
           {visible === "comunicados" && <Comunicados d={d} cambiar={cambiar} />}
           {visible === "actas" && <Actas d={d} cambiar={cambiar} />}
         </main>
       </div>
 
-      {aviso && <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-carbon px-5 py-3 text-sm text-white shadow-xl">✓ {aviso}</div>}
+      {aviso && <div className={`fixed bottom-6 left-1/2 z-50 max-w-[90vw] -translate-x-1/2 rounded-full px-5 py-3 text-sm text-white shadow-xl ${aviso.error ? "bg-[#C9302C]" : "bg-carbon"}`}>{aviso.error ? "⚠ " : "✓ "}{aviso.t}</div>}
     </div>
   );
 }
-
-function confirmar() { return window.confirm("¿Volver al estado inicial (solo la directiva oficial)? Se borra lo que registraste en este navegador."); }
 
 type Cambiar = (f: (x: Datos) => Datos, que?: string) => void;
 
 /* ---------- Piezas comunes ---------- */
-function BannerPrueba({ onReiniciar }: { onReiniciar?: () => void }) {
-  return (
-    <div className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border-2 border-dashed border-[#F2A91E] bg-[#F2A91E]/10 px-5 py-3">
-      <span className="rounded-full bg-[#F2A91E] px-3 py-1 font-mono text-xs font-bold tracking-[0.2em] text-carbon">SIN SERVIDOR AÚN</span>
-      <p className="flex-1 text-sm"><b>Directiva oficial 2027</b> según el acta del 11/12/2026. Lo que registres se guarda solo en este navegador hasta conectar la base de datos; el ingreso con Google todavía es de muestra.</p>
-      {onReiniciar && <button onClick={onReiniciar} className="rounded-full border border-borde bg-panel px-4 py-1.5 text-sm hover:border-tinta">Reiniciar</button>}
-    </div>
-  );
-}
 function Titulo({ t, s, children }: { t: string; s?: string; children?: React.ReactNode }) {
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
@@ -123,34 +142,59 @@ function Chip({ t, c }: { t: string; c: string }) { return <span className="roun
 const input = "w-full rounded-lg border border-borde bg-noche px-3 py-2 text-sm outline-none focus:border-celeste";
 const boton = "rounded-full bg-celeste px-4 py-2 text-sm font-semibold text-white hover:brightness-110 disabled:opacity-40";
 
-/* ---------- Ingreso simulado ---------- */
-function Ingreso({ miembros, onEntrar }: { miembros: Miembro[]; onEntrar: (m: Miembro) => void }) {
-  const [paso, setPaso] = useState<"inicio" | "cuentas">("inicio");
+/* ---------- Ingreso ---------- */
+function Ingreso() {
+  const [modo, setModo] = useState<"entrar" | "crear" | "olvide">("entrar");
+  const [f, setF] = useState({ nombre: "", correo: "", clave: "" });
+  const [msg, setMsg] = useState<{ t: string; ok?: boolean } | null>(null);
+  const [cargando, setCargando] = useState(false);
+  const sb = nube();
+  async function enviar(e: React.FormEvent) {
+    e.preventDefault(); setCargando(true); setMsg(null);
+    if (modo === "entrar") {
+      const { error } = await sb.auth.signInWithPassword({ email: f.correo.trim(), password: f.clave });
+      if (error) setMsg({ t: /confirm/i.test(error.message) ? "Primero confirma tu correo: revisa tu bandeja de entrada (y spam)." : "Correo o contraseña incorrectos." });
+    } else if (modo === "crear") {
+      const { error } = await sb.auth.signUp({ email: f.correo.trim(), password: f.clave, options: { emailRedirectTo: NUBE.volver, data: { nombre: f.nombre.trim() } } });
+      setMsg(error ? { t: /rate|limit/i.test(error.message) ? "Se enviaron muchos correos en poco tiempo. Intenta de nuevo en una hora." : `No se pudo crear la cuenta: ${error.message}` }
+        : { t: "Te enviamos un correo de confirmación. Ábrelo y toca el enlace; luego vuelve aquí para entrar.", ok: true });
+    } else {
+      const { error } = await sb.auth.resetPasswordForEmail(f.correo.trim(), { redirectTo: NUBE.volver });
+      setMsg(error ? { t: "No se pudo enviar el correo. Intenta más tarde." } : { t: "Si el correo está registrado, te llegó un enlace para crear una nueva contraseña.", ok: true });
+    }
+    setCargando(false);
+  }
   return (
-    <div className="mx-auto max-w-xl px-4 pb-24">
-      <BannerPrueba />
-      <div className="mt-8 rounded-[28px] border border-borde bg-panel p-8 text-center shadow-xl">
-        <p className="kicker text-celeste">Panel interno · SCEIME</p>
-        <h1 className="mt-4 text-4xl">Iniciar <em className="acento text-celeste">sesión</em></h1>
-        <p className="mx-auto mt-3 max-w-sm text-sm text-gris">Cuando conectemos la base de datos entrarás con tu propia cuenta de Google. Por ahora elige tu nombre de la directiva.</p>
-        {paso === "inicio" ? (
-          <button onClick={() => setPaso("cuentas")} className="mx-auto mt-8 flex items-center gap-3 rounded-full border border-borde bg-white px-6 py-3 font-semibold text-[#1f1f1f] shadow hover:shadow-lg">
-            <svg viewBox="0 0 24 24" className="h-5 w-5"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.5Z" /><path fill="#34A853" d="M12 23.5c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.4 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3A11.5 11.5 0 0 0 12 23.5Z" /><path fill="#FBBC05" d="M5.6 14.2a6.9 6.9 0 0 1 0-4.4v-3H1.8a11.5 11.5 0 0 0 0 10.4l3.8-3Z" /><path fill="#EA4335" d="M12 5.1c1.7 0 3.2.6 4.4 1.7l3.3-3.3A11.5 11.5 0 0 0 1.8 6.8l3.8 3C6.5 7.1 9 5.1 12 5.1Z" /></svg>
-            Continuar con Google (muestra)
-          </button>
-        ) : (
-          <div className="mt-6 max-h-[420px] space-y-2 overflow-auto text-left">
-            {miembros.map((m) => (
-              <button key={m.id} onClick={() => onEntrar(m)} className="flex w-full items-center gap-3 rounded-xl border border-borde px-4 py-3 hover:border-celeste hover:bg-noche/50">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm text-white" style={{ background: COLOR_CARRERA[m.carrera] }}>{m.nombre[0]}</span>
-                <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium">{m.nombre}</span><span className="block truncate text-xs text-gris">{m.correo}</span></span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-celeste">{m.cargo}</span>
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-      <p className="mt-6 text-center text-xs text-gris">Entra como cualquier miembro de la directiva para ver qué módulos le corresponden a su cargo.</p>
+    <div className="mx-auto max-w-md px-4 pb-24 pt-12">
+      <form onSubmit={enviar} className="rounded-[28px] border border-borde bg-panel p-8 shadow-xl">
+        <p className="kicker text-celeste">Panel de la directiva · SCEIME</p>
+        <h1 className="mt-4 text-4xl">{modo === "crear" ? <>Crear <em className="acento text-celeste">cuenta</em></> : modo === "olvide" ? <>Nueva <em className="acento text-celeste">contraseña</em></> : <>Iniciar <em className="acento text-celeste">sesión</em></>}</h1>
+        <p className="mt-3 text-sm text-gris">{modo === "crear" ? "Usa el correo que le diste al Presidente: así tu cuenta toma tu cargo automáticamente." : modo === "olvide" ? "Te enviaremos un enlace a tu correo." : "Entra con tu correo y tu contraseña."}</p>
+        {modo === "crear" && <input className={`${input} mt-6`} placeholder="Tu nombre completo" value={f.nombre} onChange={(e) => setF({ ...f, nombre: e.target.value })} required />}
+        <input className={`${input} ${modo === "crear" ? "mt-2" : "mt-6"}`} type="email" autoComplete="email" placeholder="correo@gmail.com" value={f.correo} onChange={(e) => setF({ ...f, correo: e.target.value })} required />
+        {modo !== "olvide" && <input className={`${input} mt-2`} type="password" autoComplete={modo === "crear" ? "new-password" : "current-password"} placeholder={modo === "crear" ? "Crea una contraseña (mínimo 8)" : "Contraseña"} minLength={modo === "crear" ? 8 : undefined} value={f.clave} onChange={(e) => setF({ ...f, clave: e.target.value })} required />}
+        <button disabled={cargando} className={`${boton} mt-4 w-full py-3`}>{cargando ? "Un momento…" : modo === "crear" ? "Crear cuenta" : modo === "olvide" ? "Enviar enlace" : "Entrar"}</button>
+        {msg && <p className={`mt-4 rounded-xl px-4 py-3 text-sm ${msg.ok ? "bg-[#6CB33F]/15 text-[#2E7D32]" : "bg-[#C9302C]/10 text-[#C9302C]"}`}>{msg.t}</p>}
+        <div className="mt-6 flex flex-wrap justify-between gap-2 text-sm">
+          {modo !== "entrar" && <button type="button" className="text-celeste hover:underline" onClick={() => { setModo("entrar"); setMsg(null); }}>Ya tengo cuenta</button>}
+          {modo !== "crear" && <button type="button" className="text-celeste hover:underline" onClick={() => { setModo("crear"); setMsg(null); }}>Crear cuenta</button>}
+          {modo !== "olvide" && <button type="button" className="text-gris hover:underline" onClick={() => { setModo("olvide"); setMsg(null); }}>Olvidé mi contraseña</button>}
+        </div>
+      </form>
+    </div>
+  );
+}
+
+function NuevaClave({ onListo }: { onListo: () => void }) {
+  const [clave, setClave] = useState(""); const [msg, setMsg] = useState("");
+  return (
+    <div className="mx-auto max-w-md px-4 pb-24 pt-12">
+      <form className="rounded-[28px] border border-borde bg-panel p-8" onSubmit={async (e) => { e.preventDefault(); const { error } = await nube().auth.updateUser({ password: clave }); if (error) setMsg("No se pudo guardar. Prueba con otra contraseña."); else onListo(); }}>
+        <h1 className="text-3xl">Crea tu nueva <em className="acento text-celeste">contraseña</em></h1>
+        <input type="password" autoComplete="new-password" minLength={8} required className={`${input} mt-6`} placeholder="Nueva contraseña (mínimo 8)" value={clave} onChange={(e) => setClave(e.target.value)} />
+        <button className={`${boton} mt-4 w-full py-3`}>Guardar</button>
+        {msg && <p className="mt-3 text-sm text-[#C9302C]">{msg}</p>}
+      </form>
     </div>
   );
 }
@@ -218,7 +262,7 @@ function Directiva({ d, yo, cambiar }: { d: Datos; yo: Miembro; cambiar: Cambiar
           <input className={input} placeholder="Nombre" value={f.nombre} onChange={(e) => setF({ ...f, nombre: e.target.value })} />
           <input className={input} placeholder="correo@gmail.com" value={f.correo} onChange={(e) => setF({ ...f, correo: e.target.value })} />
           <select className={input} value={f.carrera} onChange={(e) => setF({ ...f, carrera: e.target.value as Miembro["carrera"] })}>{["MEC", "ELM", "MTR", "ATZ"].map((c) => <option key={c}>{c}</option>)}</select>
-          <button className={boton} disabled={!f.nombre.trim()} onClick={() => { cambiar((x) => ({ ...x, miembros: [...x.miembros, { id: id(), nombre: f.nombre.trim(), correo: f.correo || "sin correo", carrera: f.carrera, cargo: "Socio", desde: new Date().toISOString().slice(0, 10) }] }), `agregó a ${f.nombre} como socio`); setF({ nombre: "", correo: "", carrera: "MEC" }); }}>Agregar</button>
+          <button className={boton} disabled={!f.nombre.trim()} onClick={() => { cambiar((x) => ({ ...x, miembros: [...x.miembros, { id: id(), nombre: f.nombre.trim(), correo: f.correo.trim() || "por registrar", carrera: f.carrera, cargo: "Socio", desde: new Date().toISOString().slice(0, 10) }] }), `agregó a ${f.nombre} como socio`); setF({ nombre: "", correo: "", carrera: "MEC" }); }}>Agregar</button>
         </div>
       </Caja>
       <Caja className="overflow-x-auto p-0">
@@ -262,9 +306,9 @@ function Directiva({ d, yo, cambiar }: { d: Datos; yo: Miembro; cambiar: Cambiar
 }
 
 /* ---------- Entradas y salidas ---------- */
-function Accesos({ d, cambiar }: { d: Datos; cambiar: Cambiar }) {
+function Accesos({ d, cambiar, yo }: { d: Datos; cambiar: Cambiar; yo: Miembro }) {
   const [p, setP] = useState(""); const [m, setM] = useState("Usar impresora 3D");
-  const quien = "voluntario de turno";
+  const quien = yo.nombre;
   const dentro = d.accesos.filter((a) => !a.salida);
   return (
     <>
