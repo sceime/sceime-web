@@ -13,6 +13,7 @@ export default function Footer() {
         <nav className="grid grid-cols-2 gap-2 text-sm">
           {NAV.map((n) => <Link key={n.href} href={n.href} className="text-gris hover:text-tinta">{n.label}</Link>)}
           <Link href="/verificar" className="text-gris hover:text-tinta">Verificar certificado</Link>
+          <Link href="/panel" className="text-gris hover:text-tinta">Panel directiva (prueba)</Link>
           <Link href="/unete" className="text-gris hover:text-tinta">Únete</Link>
         </nav>
         <div className="text-sm">
