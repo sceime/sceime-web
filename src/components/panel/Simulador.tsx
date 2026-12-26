@@ -252,10 +252,12 @@ function Resumen({ d }: { d: Datos }) {
 /* ---------- Directiva y cargos ---------- */
 function Directiva({ d, yo, cambiar }: { d: Datos; yo: Miembro; cambiar: Cambiar }) {
   const [f, setF] = useState({ nombre: "", correo: "", carrera: "MEC" as Miembro["carrera"] });
-  const esPresi = yo.cargo === "Presidente";
+  const esFundador = yo.cargo === "Fundador";
+  const esPresi = esFundador || yo.cargo === "Presidente";
+  const tocable = (m: Miembro) => esPresi && m.id !== yo.id && (esFundador || m.cargo !== "Fundador");
   return (
     <>
-      <Titulo t="Directiva y cargos" s={esPresi ? "Asigna o quita cargos. El cambio se aplica al instante en lo que esa persona puede ver." : "Solo el Presidente puede cambiar cargos. Tú puedes agregar socios."} />
+      <Titulo t="Directiva y cargos" s={esPresi ? "Asigna o quita cargos. El cambio se aplica al instante en lo que esa persona puede ver." : "Solo el Presidente o el Fundador pueden cambiar cargos. Tú puedes agregar socios."} />
       <Caja className="mb-4">
         <h3 className="text-lg">Agregar miembro</h3>
         <div className="mt-3 grid gap-2 sm:grid-cols-[1fr_1fr_110px_auto]">
@@ -272,11 +274,11 @@ function Directiva({ d, yo, cambiar }: { d: Datos; yo: Miembro; cambiar: Cambiar
             {d.miembros.map((m) => (
               <tr key={m.id} className="border-b border-borde last:border-0">
                 <td className="p-4"><p className="font-medium">{m.nombre}</p>
-                  {esPresi ? <input className="mt-1 w-full max-w-[220px] rounded-md border border-transparent bg-transparent px-1 text-xs text-gris hover:border-borde focus:border-celeste" defaultValue={m.correo === "por registrar" ? "" : m.correo} placeholder="correo de Google (por registrar)"
+                  {tocable(m) || (esPresi && m.id === yo.id) ? <input className="mt-1 w-full max-w-[220px] rounded-md border border-transparent bg-transparent px-1 text-xs text-gris hover:border-borde focus:border-celeste" defaultValue={m.correo === "por registrar" ? "" : m.correo} placeholder="correo de Google (por registrar)"
                     onBlur={(e) => { const v = e.target.value.trim(); if (v && v !== m.correo) cambiar((x) => ({ ...x, miembros: x.miembros.map((y) => (y.id === m.id ? { ...y, correo: v } : y)) }), `registró el correo de ${m.nombre}`); }} />
                   : <p className="text-xs text-gris">{m.correo}</p>}</td>
                 <td>
-                  {esPresi ? (
+                  {tocable(m) || (esPresi && m.id === yo.id) ? (
                     <select className="rounded-lg border border-borde bg-noche px-2 py-1.5 text-xs" value={m.carrera}
                       onChange={(e) => cambiar((x) => ({ ...x, miembros: x.miembros.map((y) => (y.id === m.id ? { ...y, carrera: e.target.value as Miembro["carrera"] } : y)) }), `actualizó la carrera de ${m.nombre}`)}>
                       {["—", "MEC", "ELM", "MTR", "ATZ"].map((c) => <option key={c}>{c}</option>)}
@@ -284,23 +286,23 @@ function Directiva({ d, yo, cambiar }: { d: Datos; yo: Miembro; cambiar: Cambiar
                   ) : <Chip t={m.carrera} c={COLOR_CARRERA[m.carrera]} />}
                 </td>
                 <td>
-                  {esPresi && m.id !== yo.id ? (
+                  {tocable(m) ? (
                     <select className="rounded-lg border border-borde bg-noche px-2 py-1.5" value={m.cargo}
                       onChange={(e) => cambiar((x) => ({ ...x, miembros: x.miembros.map((y) => (y.id === m.id ? { ...y, cargo: e.target.value as Cargo } : y)) }), `cambió el cargo de ${m.nombre} a ${e.target.value}`)}>
-                      {CARGOS.filter((c) => c !== "Presidente").map((c) => <option key={c}>{c}</option>)}
+                      {CARGOS.filter((c) => esFundador || c !== "Fundador").map((c) => <option key={c}>{c}</option>)}
                     </select>
                   ) : <span className="font-mono text-xs uppercase tracking-[0.12em] text-celeste">{m.cargo}</span>}
                 </td>
                 <td className="max-w-[220px] text-xs text-gris">{PERMISOS[m.cargo].length ? PERMISOS[m.cargo].map((p) => MODULOS.find((x) => x.id === p)!.nombre).join(", ") : "Nada aún"}</td>
                 <td className="pr-4 text-right">
-                  {esPresi && m.id !== yo.id && <button className="text-xs text-gris hover:text-[#C9302C]" onClick={() => cambiar((x) => ({ ...x, miembros: x.miembros.filter((y) => y.id !== m.id) }), `quitó a ${m.nombre}`)}>Quitar</button>}
+                  {tocable(m) && <button className="text-xs text-gris hover:text-[#C9302C]" onClick={() => cambiar((x) => ({ ...x, miembros: x.miembros.filter((y) => y.id !== m.id) }), `quitó a ${m.nombre}`)}>Quitar</button>}
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
       </Caja>
-      {esPresi && <p className="mt-4 text-sm text-gris">Anota el correo de Google de cada miembro: con ese correo podrá entrar cuando la base de datos esté conectada. Al terminar la gestión, desde aquí se traspasa el cargo de Presidente.</p>}
+      {esPresi && <p className="mt-4 text-sm text-gris">Anota el correo de Google de cada miembro: con ese correo podrá entrar cuando la base de datos esté conectada. Al terminar la gestión, desde aquí se traspasa el cargo de Presidente. El cargo de Fundador es permanente: ningún Presidente puede cambiarlo ni quitarlo.</p>}
     </>
   );
 }

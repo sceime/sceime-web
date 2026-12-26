@@ -2,10 +2,10 @@
 // Mientras no exista la base de datos en Supabase, los registros se guardan solo en el navegador.
 
 export type Cargo =
-  | "Presidente" | "Vicepresidente" | "Sec. General" | "Sec. Finanzas" | "Sec. Actas"
+  | "Fundador" | "Presidente" | "Vicepresidente" | "Sec. General" | "Sec. Finanzas" | "Sec. Actas"
   | "Vocal 1" | "Vocal 2" | "Voluntario" | "Pasante" | "Socio";
 
-export const CARGOS: Cargo[] = ["Presidente", "Vicepresidente", "Sec. General", "Sec. Finanzas", "Sec. Actas", "Vocal 1", "Vocal 2", "Voluntario", "Pasante", "Socio"];
+export const CARGOS: Cargo[] = ["Fundador", "Presidente", "Vicepresidente", "Sec. General", "Sec. Finanzas", "Sec. Actas", "Vocal 1", "Vocal 2", "Voluntario", "Pasante", "Socio"];
 
 export type Modulo = "resumen" | "directiva" | "accesos" | "horas" | "cursos" | "pagos" | "inventario" | "comunicados" | "actas";
 
@@ -21,8 +21,9 @@ export const MODULOS: { id: Modulo; nombre: string; icono: string; color: string
   { id: "actas", nombre: "Reuniones y actas", icono: "☰", color: "#A86F0A" },
 ];
 
-/** Qué módulos ve cada cargo. El presidente ve todo y es el único que cambia cargos. */
+/** Qué módulos ve cada cargo. Fundador y Presidente ven todo; el Fundador es permanente y nadie más puede quitarlo. */
 export const PERMISOS: Record<Cargo, Modulo[]> = {
+  Fundador: ["resumen", "directiva", "accesos", "horas", "cursos", "pagos", "inventario", "comunicados", "actas"],
   Presidente: ["resumen", "directiva", "accesos", "horas", "cursos", "pagos", "inventario", "comunicados", "actas"],
   Vicepresidente: ["resumen", "accesos", "horas", "cursos", "pagos", "inventario", "comunicados", "actas"],
   "Sec. General": ["resumen", "directiva", "cursos", "comunicados", "actas"],
