@@ -21,7 +21,7 @@ const TABLAS: Tabla[] = ["miembros", "accesos", "turnos", "cursos", "pagos", "eq
 
 // Columnas que la página escribe en cada tabla (el resto lo maneja la base de datos).
 const COLUMNAS: Record<Tabla, string[]> = {
-  miembros: ["id", "nombre", "correo", "carrera", "cargo", "desde"],
+  miembros: ["id", "nombre", "correo", "carrera", "cargo", "desde"], // "fundador" y "webmaster" solo se leen
   accesos: ["id", "persona", "motivo", "entrada", "salida", "registro"],
   turnos: ["id", "persona", "fecha", "horas", "tarea"],
   cursos: ["id", "tipo", "titulo", "fecha", "cupos", "inscritos", "precio", "estado"],
@@ -49,6 +49,10 @@ export async function traer(): Promise<Datos & { usuarios: Record<string, string
     if (!m.correo) (m as { correo: string }).correo = "por registrar";
   }
   d.actividad = (act.data ?? []) as Datos["actividad"];
+  // Webmaster: cargo técnico fijo que mantiene la página y la base de datos (no cambia con la directiva).
+  const web = await sb.from("webmaster").select("usuario");
+  const ids = new Set(((web.error ? [] : web.data) ?? []).map((w: { usuario: string }) => usuarios[w.usuario]).filter(Boolean));
+  for (const m of d.miembros) if (ids.has(m.id)) m.webmaster = true;
   return { ...d, usuarios };
 }
 

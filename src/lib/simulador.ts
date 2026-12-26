@@ -3,16 +3,16 @@
 
 export type Cargo =
   | "Presidente" | "Vicepresidente" | "Sec. General" | "Sec. Finanzas" | "Sec. Actas"
-  | "Vocal 1" | "Vocal 2" | "Voluntario" | "Pasante" | "Socio";
+  | "Vocal 1" | "Vocal 2" | "Socio";
 
-export const CARGOS: Cargo[] = ["Presidente", "Vicepresidente", "Sec. General", "Sec. Finanzas", "Sec. Actas", "Vocal 1", "Vocal 2", "Voluntario", "Pasante", "Socio"];
+export const CARGOS: Cargo[] = ["Presidente", "Vicepresidente", "Sec. General", "Sec. Finanzas", "Sec. Actas", "Vocal 1", "Vocal 2", "Socio"];
 
 export type Modulo = "resumen" | "directiva" | "accesos" | "horas" | "cursos" | "pagos" | "inventario" | "comunicados" | "actas";
 
 export const MODULOS: { id: Modulo; nombre: string; icono: string; color: string }[] = [
   { id: "resumen", nombre: "Resumen", icono: "◎", color: "#3291C4" },
   { id: "directiva", nombre: "Directiva y cargos", icono: "♛", color: "#E84848" },
-  { id: "accesos", nombre: "Entradas y salidas", icono: "⇄", color: "#6CB33F" },
+  { id: "accesos", nombre: "Ingreso al aula", icono: "⇄", color: "#6CB33F" },
   { id: "horas", nombre: "Banco de horas", icono: "◷", color: "#F2A91E" },
   { id: "cursos", nombre: "Cursos y seminarios", icono: "▤", color: "#8AA0F0" },
   { id: "pagos", nombre: "Pagos", icono: "$", color: "#1C8463" },
@@ -21,7 +21,7 @@ export const MODULOS: { id: Modulo; nombre: string; icono: string; color: string
   { id: "actas", nombre: "Reuniones y actas", icono: "☰", color: "#A86F0A" },
 ];
 
-/** Qué módulos ve cada cargo. El presidente ve todo y es el único que cambia cargos. */
+/** Qué módulos ve cada cargo. Los socios hacen los turnos del aula y suman horas. */
 export const PERMISOS: Record<Cargo, Modulo[]> = {
   Presidente: ["resumen", "directiva", "accesos", "horas", "cursos", "pagos", "inventario", "comunicados", "actas"],
   Vicepresidente: ["resumen", "accesos", "horas", "cursos", "pagos", "inventario", "comunicados", "actas"],
@@ -30,12 +30,10 @@ export const PERMISOS: Record<Cargo, Modulo[]> = {
   "Sec. Actas": ["resumen", "actas"],
   "Vocal 1": ["resumen", "inventario", "accesos"],
   "Vocal 2": ["resumen", "comunicados", "cursos"],
-  Voluntario: ["accesos"],
-  Pasante: ["horas", "accesos"],
-  Socio: [],
+  Socio: ["accesos", "horas"],
 };
 
-export type Miembro = { id: string; nombre: string; correo: string; carrera: "MEC" | "ELM" | "MTR" | "ATZ" | "—"; cargo: Cargo; desde: string };
+export type Miembro = { id: string; nombre: string; correo: string; carrera: "MEC" | "ELM" | "MTR" | "ATZ" | "—"; cargo: Cargo; desde: string; fundador?: boolean; webmaster?: boolean };
 export type Acceso = { id: string; persona: string; motivo: string; entrada: number; salida?: number; registro: string };
 export type Turno = { id: string; persona: string; fecha: string; horas: number; tarea: string };
 export type Curso = { id: string; tipo: "Curso" | "Seminario" | "Taller"; titulo: string; fecha: string; cupos: number; inscritos: number; precio: number; estado: "Borrador" | "Inscripciones abiertas" | "Finalizado" };
@@ -56,7 +54,7 @@ const hora = (h: number, m = 0) => { const x = new Date(hoy); x.setHours(h, m, 0
 let n = 0; export const id = () => `${Date.now().toString(36)}${(n++).toString(36)}${Math.random().toString(36).slice(2, 5)}`;
 
 const D = (nid: string, nombre: string, cargo: Cargo, carrera: Miembro["carrera"] = "—"): Miembro =>
-  ({ id: nid, nombre, correo: "por registrar", carrera, cargo, desde: "2027-01-01" });
+  ({ id: nid, nombre, correo: "por registrar", carrera, cargo, desde: "2027-01-01", fundador: true });
 
 export function datosIniciales(): Datos {
   void dia; void hora;
